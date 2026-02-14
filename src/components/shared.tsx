@@ -1,0 +1,220 @@
+import React, { useState, useEffect, useRef, ReactNode, Children, isValidElement, cloneElement } from 'react';
+
+export const useScrollReveal = (threshold = 0.1) => {
+  const [isVisible, setIsVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(mediaQuery.matches);
+    const handleChange = () => setPrefersReducedMotion(mediaQuery.matches);
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setIsVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold, rootMargin: '0px 0px -50px 0px' }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => {
+      if (ref.current) observer.unobserve(ref.current);
+    };
+  }, [threshold, prefersReducedMotion]);
+
+  return { ref, isVisible, prefersReducedMotion };
+};
+
+interface RevealProps {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  direction?: string;
+  stagger?: number;
+}
+
+export const Reveal = ({ children, className = "", delay = 0, direction = "up", stagger = 0 }: RevealProps) => {
+  const { ref, isVisible, prefersReducedMotion } = useScrollReveal();
+
+  const getTransformClass = (visible: boolean) => {
+    if (prefersReducedMotion) return "";
+    if (direction === "up") return visible ? "translate-y-0" : "translate-y-8";
+    return "";
+  };
+
+  if (stagger > 0) {
+    const childArray = Children.toArray(children);
+    return (
+      <div ref={ref} className={className}>
+        {childArray.map((child, index) => (
+          <div
+            key={index}
+            style={{
+              transitionDelay: prefersReducedMotion ? '0ms' : `${delay + index * stagger}ms`,
+              transitionDuration: '800ms',
+              transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              willChange: isVisible ? 'auto' : 'transform, opacity'
+            }}
+            className={`transition-all ${
+              isVisible ? "opacity-100" : "opacity-0"
+            } ${getTransformClass(isVisible)}`}
+          >
+            {child}
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      ref={ref}
+      style={{
+        transitionDelay: prefersReducedMotion ? '0ms' : `${delay}ms`,
+        transitionDuration: '800ms',
+        transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        willChange: isVisible ? 'auto' : 'transform, opacity'
+      }}
+      className={`transition-all ${
+        isVisible ? "opacity-100" : "opacity-0"
+      } ${getTransformClass(isVisible)} ${className}`}
+    >
+      {children}
+    </div>
+  );
+};
+
+// --- AESTHETIC COMPONENTS ---
+
+export const ZelligeSeparator = ({ className = "" }) => (
+  <div className={`flex items-center gap-4 opacity-30 py-10 ${className}`} aria-hidden="true">
+    <div className="h-px bg-stone-400 w-12"></div>
+    <div className="flex gap-3">
+       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-teal-900"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="currentColor" /></svg>
+       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-amber-700"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="currentColor" /></svg>
+       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-teal-900"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="currentColor" /></svg>
+    </div>
+    <div className="h-px bg-stone-400 w-12"></div>
+  </div>
+);
+
+export const StainedGlassOverlay = () => (
+  <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+    <div className="absolute top-[-10%] right-[-5%] w-[50vw] h-[50vw] bg-teal-900/10 blur-[120px] rounded-full mix-blend-multiply"></div>
+    <div className="absolute top-[20%] right-[10%] w-[30vw] h-[30vw] bg-amber-600/10 blur-[100px] rounded-full mix-blend-multiply"></div>
+    <div className="absolute top-[-5%] left-[20%] w-[40vw] h-[40vw] bg-stone-200/50 blur-[80px] rounded-full"></div>
+  </div>
+);
+
+export const MoroccanPatternBackground = () => (
+  <div
+    className="fixed inset-0 z-0 pointer-events-none mix-blend-multiply"
+    aria-hidden="true"
+    style={{
+      opacity: 0.35,
+      backgroundImage: `url('https://i.ibb.co/QhY4H8L/moody-moroccan-pattern-background-vector.jpg')`,
+      backgroundSize: '1200px',
+      backgroundPosition: 'right top',
+      backgroundRepeat: 'repeat',
+      maskImage: 'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 15%, rgba(0,0,0,0) 40%)',
+      WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 15%, rgba(0,0,0,0) 40%)'
+    }}
+  />
+);
+
+// --- UI COMPONENTS ---
+
+interface ButtonProps {
+  children: ReactNode;
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+  className?: string;
+  href?: string;
+  target?: string;
+  onClick?: () => void;
+  disabled?: boolean;
+  [key: string]: any;
+}
+
+export const Button = ({ children, variant = "primary", className = "", href, target, onClick, ...props }: ButtonProps) => {
+  const baseStyles = "inline-flex items-center justify-center px-8 py-4 text-xs uppercase tracking-[0.15em] font-medium transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-900 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
+
+  const variants = {
+    primary: "bg-teal-950 text-stone-50 hover:bg-teal-900 hover:shadow-xl hover:-translate-y-0.5 ring-teal-900 active:translate-y-0 active:shadow-none",
+    secondary: "bg-stone-100 text-teal-950 hover:bg-stone-200 ring-stone-200 hover:-translate-y-0.5",
+    outline: "border border-stone-300 text-stone-600 hover:border-teal-900 hover:text-teal-900 hover:bg-stone-50",
+    ghost: "text-stone-500 hover:text-teal-900 hover:bg-stone-50/50",
+  };
+
+  if (href) {
+    return (
+      <a href={href} target={target} className={`${baseStyles} ${variants[variant]} ${className}`} {...props}>
+        {children}
+      </a>
+    );
+  }
+
+  return (
+    <button onClick={onClick} className={`${baseStyles} ${variants[variant]} ${className}`} {...props}>
+      {children}
+    </button>
+  );
+};
+
+interface SectionProps {
+  children: ReactNode;
+  className?: string;
+  id?: string;
+}
+
+export const Section = ({ children, className = "", id = "" }: SectionProps) => (
+  <section id={id} className={`w-full px-6 md:px-10 lg:px-16 py-16 md:py-20 lg:py-24 ${className}`}>
+    <div className="max-w-7xl mx-auto">
+      {children}
+    </div>
+  </section>
+);
+
+interface NavLinkProps {
+  href: string;
+  children: ReactNode;
+  mobile?: boolean;
+  onClick?: () => void;
+  active?: boolean;
+  className?: string;
+}
+
+export const NavLink = ({ href, children, mobile = false, onClick, active = false, className = "" }: NavLinkProps) => (
+  <a
+    href={href}
+    onClick={(e) => {
+      e.preventDefault();
+      if (onClick) onClick();
+    }}
+    aria-current={active ? 'page' : undefined}
+    className={`
+      relative group text-sm font-medium tracking-widest uppercase transition-colors duration-300
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-900 focus-visible:ring-offset-2 rounded-sm
+      ${mobile
+        ? "text-3xl font-serif italic normal-case py-6 text-stone-800 border-b border-stone-100 block"
+        : active ? "text-teal-900" : "text-stone-500 hover:text-teal-900"
+      }
+      ${className}
+    `}
+  >
+    {children}
+    {!mobile && (
+      <span className={`absolute -bottom-2 left-0 h-px bg-teal-900/50 transition-all duration-300 ${active ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
+    )}
+  </a>
+);
