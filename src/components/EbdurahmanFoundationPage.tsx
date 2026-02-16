@@ -43,15 +43,29 @@ export const EbdurahmanFoundationPage = () => (
       </Reveal>
 
       <Reveal delay={200}>
-        <div className="grid md:grid-cols-2 gap-8 mb-16">
-          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] flex items-center justify-center border border-stone-200 hover:border-teal-900/20 transition-all duration-300">
-            <div className="absolute inset-0 bg-gradient-to-br from-teal-900/5 to-stone-900/5"></div>
-            <span className="relative z-10 text-stone-400 font-medium text-sm tracking-widest uppercase">Image Placeholder</span>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] border border-stone-200 hover:border-teal-900/20 transition-all duration-300 hover:shadow-xl">
+            <img
+              src="/WhatsApp_Image_2026-02-16_at_10.44.21_PM.jpeg"
+              alt="Students at Ebadur Rahman Foundation graduation ceremony"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
           </div>
 
-          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] flex items-center justify-center border border-stone-200 hover:border-teal-900/20 transition-all duration-300">
-            <div className="absolute inset-0 bg-gradient-to-br from-amber-900/5 to-teal-900/5"></div>
-            <span className="relative z-10 text-stone-400 font-medium text-sm tracking-widest uppercase">Image Placeholder</span>
+          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] border border-stone-200 hover:border-teal-900/20 transition-all duration-300 hover:shadow-xl">
+            <img
+              src="/WhatsApp_Image_2026-02-16_at_10.44.21_PM_(1).jpeg"
+              alt="Vocational training equipment and supplies at graduation"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+
+          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] border border-stone-200 hover:border-teal-900/20 transition-all duration-300 hover:shadow-xl md:col-span-2 lg:col-span-1">
+            <img
+              src="/WhatsApp_Image_2026-02-16_at_10.44.18_PM.jpeg"
+              alt="Graduates receiving vocational training equipment"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
           </div>
         </div>
       </Reveal>
