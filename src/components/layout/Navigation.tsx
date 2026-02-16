@@ -83,22 +83,22 @@ export function Navigation({
                 <button
                   onClick={() => handleViewChange('home')}
                   disabled={isNavigating}
-                  className={`md:hidden p-3 -ml-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-stone-900 hover:bg-stone-100 rounded-md transition-colors ${focus.ring} ${isNavigating ? 'opacity-50 cursor-not-allowed' : ''}`}
+                  className={`md:hidden p-3 -ml-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-stone-900 hover:bg-stone-100 rounded-lg transition-all active:scale-95 ${focus.ring} ${isNavigating ? 'opacity-50 cursor-not-allowed' : ''}`}
                   aria-label="Back to home"
                 >
-                  <ArrowLeft size={20} strokeWidth={1.5} />
+                  <ArrowLeft size={20} strokeWidth={2} />
                 </button>
               )}
             </div>
 
             {/* 2. NAVIGATION COLUMN (Perfect Center) */}
             <div className="hidden md:flex md:col-span-6 justify-center items-center h-full">
-              <div className={`flex items-center gap-8 lg:gap-10 transition-opacity duration-150 ${isNavigating ? 'opacity-50 pointer-events-none' : ''}`}>
+              <div className={`flex items-center gap-6 lg:gap-7 xl:gap-8 transition-opacity duration-150 ${isNavigating ? 'opacity-50 pointer-events-none' : ''}`}>
                 {view !== 'home' ? (
                   <button
                     onClick={() => handleViewChange('home')}
                     disabled={isNavigating}
-                    className={`text-stone-500 hover:text-teal-900 text-sm font-medium tracking-widest uppercase flex items-center gap-2 transition-colors ${focus.ring} ${isNavigating ? 'cursor-not-allowed' : ''}`}
+                    className={`text-stone-500 hover:text-teal-900 text-sm font-medium tracking-wide uppercase flex items-center gap-2 transition-colors whitespace-nowrap ${focus.ring} ${isNavigating ? 'cursor-not-allowed' : ''}`}
                   >
                     <ArrowLeft size={16} className="-mt-0.5" />
                     <span>Back to Home</span>
@@ -108,18 +108,21 @@ export function Navigation({
                     <NavLink
                       href="#inspiration"
                       onClick={() => handleNavClick('inspiration')}
+                      className="whitespace-nowrap"
                     >
                       Our Story
                     </NavLink>
                     <NavLink
                       href="#coalition"
                       onClick={() => handleNavClick('coalition')}
+                      className="whitespace-nowrap"
                     >
                       Coalition
                     </NavLink>
                     <NavLink
                       href="#focus"
                       onClick={() => handleNavClick('focus')}
+                      className="whitespace-nowrap"
                     >
                       Our Focus
                     </NavLink>
@@ -127,6 +130,7 @@ export function Navigation({
                       href="#"
                       onClick={() => handleViewChange('ramadan')}
                       active={view === 'ramadan'}
+                      className="whitespace-nowrap"
                     >
                       Ramadan Appeal
                     </NavLink>
@@ -140,7 +144,7 @@ export function Navigation({
               <div className="hidden md:block">
                 <Button
                   variant="primary"
-                  className="text-xs font-semibold uppercase tracking-wider px-6 py-2.5"
+                  className="text-xs font-semibold uppercase tracking-wide px-5 py-2.5 whitespace-nowrap shadow-md hover:shadow-lg"
                   onClick={() => handleViewChange('ramadan')}
                 >
                   Donate Now
@@ -150,15 +154,15 @@ export function Navigation({
               {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className={`md:hidden p-3 -mr-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-stone-900 hover:bg-stone-100 rounded-md transition-colors ${focus.ring}`}
+                className={`md:hidden p-3 -mr-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-stone-900 hover:bg-stone-100 rounded-lg transition-all active:scale-95 ${focus.ring}`}
                 aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-menu"
               >
                 {mobileMenuOpen ? (
-                  <X size={24} strokeWidth={1.5} />
+                  <X size={22} strokeWidth={2} />
                 ) : (
-                  <Menu size={24} strokeWidth={1.5} />
+                  <Menu size={22} strokeWidth={2} />
                 )}
               </button>
             </div>

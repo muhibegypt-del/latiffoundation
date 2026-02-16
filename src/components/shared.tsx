@@ -203,18 +203,18 @@ export const NavLink = ({ href, children, mobile = false, onClick, active = fals
     }}
     aria-current={active ? 'page' : undefined}
     className={`
-      relative group text-sm font-medium tracking-widest uppercase transition-colors duration-300
+      relative group text-[13px] font-medium tracking-wide uppercase transition-all duration-300
       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-900 focus-visible:ring-offset-2 rounded-sm
       ${mobile
         ? "text-3xl font-serif italic normal-case py-6 text-stone-800 border-b border-stone-100 block"
-        : active ? "text-teal-900" : "text-stone-500 hover:text-teal-900"
+        : active ? "text-teal-900" : "text-stone-500 hover:text-teal-900 hover:scale-[1.02]"
       }
       ${className}
     `}
   >
     {children}
     {!mobile && (
-      <span className={`absolute -bottom-2 left-0 h-px bg-teal-900/50 transition-all duration-300 ${active ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
+      <span className={`absolute -bottom-2 left-0 h-px bg-teal-900 transition-all duration-300 ease-out ${active ? 'w-full opacity-100' : 'w-0 opacity-0 group-hover:w-full group-hover:opacity-100'}`}></span>
     )}
   </a>
 );
