@@ -22,8 +22,7 @@ export function Footer({ onNavigate, isNavigating }: FooterProps) {
               />
             </div>
             <p className="text-stone-500 max-w-sm leading-relaxed text-sm mb-8">
-              Empowering communities through education, healthcare, and
-              sustainable development.
+              Transforming short term relief into long term dignity. Partnering with trusted grassroots organisations to create lasting change.
             </p>
           </div>
 
@@ -41,9 +40,14 @@ export function Footer({ onNavigate, isNavigating }: FooterProps) {
           </FooterColumn>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-end pt-8 border-t border-stone-200 text-stone-400 text-xs tracking-wide uppercase">
-          <p>&copy; {new Date().getFullYear()} The Latif Foundation.</p>
-          <p className="mt-2 md:mt-0">Restrained Elegance.</p>
+        <div className="flex flex-col md:flex-row justify-between items-end pt-8 border-t border-stone-200 text-stone-400 text-xs tracking-wide">
+          <div className="space-y-1">
+            <p className="uppercase">&copy; {new Date().getFullYear()} The Latif Foundation.</p>
+            <p>Registered in Nigeria</p>
+            <p>CAC Registration Number: 9295995</p>
+            <p>Tax Identification Number (TIN): 2620339892575</p>
+          </div>
+          <p className="mt-4 md:mt-0 uppercase tracking-wide">Restrained Elegance.</p>
         </div>
       </div>
     </footer>
