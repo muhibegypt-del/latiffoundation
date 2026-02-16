@@ -30,7 +30,7 @@ export function PartnersPage() {
     usePageTitle('Our Partners');
 
     return (
-        <main id="main-content" className="min-h-screen pt-32 md:pt-40 pb-24 bg-stone-50">
+        <main id="main-content" className="min-h-screen pt-32 md:pt-40 pb-24 bg-[#fef1e4]">
             <Section className="mb-24">
                 <Reveal className="text-center mb-16">
                     <div className="flex items-center justify-center gap-3 mb-6">

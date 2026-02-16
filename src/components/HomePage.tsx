@@ -199,7 +199,7 @@ export const HomePage = ({ navigateTo }: HomePageProps) => {
       <TrustStrip />
 
       {/* ── 4. PARTNER ORGANIZATIONS ─────────────────── */}
-      <Section className="bg-white py-24 border-t border-stone-100">
+      <Section className="bg-[#fef1e4] py-24 border-t border-stone-100">
         <Reveal className="text-center mb-16" stagger={100}>
           <div className="flex items-center justify-center gap-3 mb-6">
             <Handshake size={18} className="text-teal-800" />
