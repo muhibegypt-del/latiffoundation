@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 
-type View = 'home' | 'about' | 'ramadan' | 'islamic-education-trust' | 'baitul-khair' | 'ebdurahman-foundation';
+type View = 'home' | 'about' | 'ramadan' | 'islamic-education-trust' | 'baitul-khair' | 'ebdurahman-foundation' | 'water-well' | 'educational-sponsorships' | 'skills-training' | 'orphan-empowerment' | 'sustainable-development';
 
 interface NavigationState {
   view: View;
@@ -16,16 +16,9 @@ export function useNavigation(): NavigationState {
 
   useEffect(() => {
     const hash = window.location.hash.replace('#', '');
-    if (hash === 'ramadan') {
-      setView('ramadan');
-    } else if (hash === 'about') {
-      setView('about');
-    } else if (hash === 'islamic-education-trust') {
-      setView('islamic-education-trust');
-    } else if (hash === 'baitul-khair') {
-      setView('baitul-khair');
-    } else if (hash === 'ebdurahman-foundation') {
-      setView('ebdurahman-foundation');
+    const validViews: View[] = ['ramadan', 'about', 'islamic-education-trust', 'baitul-khair', 'ebdurahman-foundation', 'water-well', 'educational-sponsorships', 'skills-training', 'orphan-empowerment', 'sustainable-development'];
+    if (validViews.includes(hash as View)) {
+      setView(hash as View);
     }
   }, []);
 

@@ -32,36 +32,36 @@ const FOCUS_AREAS = [
     title: "Water Well Initiatives",
     summary: "Building sustainable water wells to provide clean drinking water to rural communities.",
     icon: Droplets,
-    active: false,
-    view: null,
+    active: true,
+    view: 'water-well',
   },
   {
     title: "Educational Sponsorships",
     summary: "Funding scholarships and learning resources for students who lack access to quality education.",
     icon: BookOpen,
-    active: false,
-    view: null,
+    active: true,
+    view: 'educational-sponsorships',
   },
   {
     title: "Skills and Vocational Training",
     summary: "Equipping young people with practical skills to build dignified, self sufficient livelihoods.",
     icon: Wrench,
-    active: false,
-    view: null,
+    active: true,
+    view: 'skills-training',
   },
   {
     title: "Orphan Empowerment Projects",
     summary: "Holistic support for orphaned children, covering welfare, mentorship, and long term care.",
     icon: Users,
-    active: false,
-    view: null,
+    active: true,
+    view: 'orphan-empowerment',
   },
   {
     title: "Long Term Sustainable Development",
     summary: "Strategic investments in community infrastructure that create lasting, generational change.",
     icon: Sprout,
-    active: false,
-    view: null,
+    active: true,
+    view: 'sustainable-development',
   },
 ];
 
@@ -229,7 +229,7 @@ export const HomePage = ({ navigateTo }: HomePageProps) => (
         </div>
       </Reveal>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8" role="list" aria-label="Areas of focus">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" role="list" aria-label="Areas of focus">
         {FOCUS_AREAS.map((area, idx) => {
           const isClickable = area.active && area.view;
           const CardIcon = area.icon;
@@ -247,15 +247,15 @@ export const HomePage = ({ navigateTo }: HomePageProps) => (
                   }
                 } : undefined}
                 aria-label={isClickable ? `${area.title}. Click to learn more.` : undefined}
-                className={`group block h-full bg-stone-50 p-8 transition-all duration-500 ease-out relative overflow-hidden border border-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-900 focus-visible:ring-offset-2 ${
+                className={`group block h-full bg-stone-50 p-8 lg:p-10 transition-all duration-500 ease-out relative overflow-hidden border border-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-900 focus-visible:ring-offset-2 ${
                   isClickable
-                    ? 'hover:shadow-2xl hover:shadow-teal-900/5 cursor-pointer hover:border-teal-900/10 hover:bg-white'
+                    ? 'hover:shadow-2xl hover:shadow-teal-900/10 hover:-translate-y-1 active:translate-y-0 cursor-pointer hover:border-teal-900/20 hover:bg-white'
                     : ''
                 }`}
               >
                 {/* Arrow indicator for clickable cards */}
                 {isClickable && (
-                  <div className="absolute top-8 right-8 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-500" aria-hidden="true">
+                  <div className="absolute top-8 right-8 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-all duration-300" aria-hidden="true">
                     <ArrowUpRight size={20} className="text-teal-900" />
                   </div>
                 )}
@@ -263,30 +263,30 @@ export const HomePage = ({ navigateTo }: HomePageProps) => (
                 {/* Coming Soon badge for inactive cards */}
                 {!area.active && (
                   <div className="absolute top-8 right-8">
-                    <span className="text-[10px] font-bold tracking-widest uppercase text-stone-500 bg-stone-200 px-3 py-1">Coming Soon</span>
+                    <span className="text-[10px] font-bold tracking-widest uppercase text-stone-400 bg-stone-200/80 px-3 py-1.5 rounded-sm">Coming Soon</span>
                   </div>
                 )}
 
-                <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-8 transition-colors duration-500 ${
+                <div className={`w-14 h-14 rounded-full flex items-center justify-center mb-8 transition-all duration-500 ${
                   isClickable
-                    ? 'bg-white text-teal-900 group-hover:bg-teal-950 group-hover:text-stone-50'
+                    ? 'bg-white text-teal-900 group-hover:bg-teal-950 group-hover:text-stone-50 group-hover:scale-110'
                     : 'bg-stone-100 text-stone-400'
                 }`} aria-hidden="true">
-                  <CardIcon size={20} strokeWidth={1.5} />
+                  <CardIcon size={22} strokeWidth={1.5} />
                 </div>
 
-                <h3 className={`text-xl font-serif mb-4 transition-colors ${
-                  isClickable ? 'text-stone-900 group-hover:text-teal-800' : 'text-stone-700'
+                <h3 className={`text-xl lg:text-2xl font-serif mb-4 leading-tight transition-colors ${
+                  isClickable ? 'text-stone-900 group-hover:text-teal-900' : 'text-stone-700'
                 }`}>
                   {area.title}
                 </h3>
-                <p className={`leading-relaxed text-sm mb-6 ${isClickable ? 'text-stone-600' : 'text-stone-500'}`}>
+                <p className={`leading-relaxed text-base mb-6 ${isClickable ? 'text-stone-600' : 'text-stone-500'}`}>
                   {area.summary}
                 </p>
 
                 {/* Learn More indicator */}
                 {isClickable && (
-                  <div className="flex items-center text-teal-900 font-medium text-xs tracking-widest uppercase opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0 group-focus-visible:translate-y-0" aria-hidden="true">
+                  <div className="flex items-center text-teal-900 font-medium text-xs tracking-wide uppercase opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0 group-focus-visible:translate-y-0" aria-hidden="true">
                     Learn More <ArrowRight size={14} className="ml-2" />
                   </div>
                 )}

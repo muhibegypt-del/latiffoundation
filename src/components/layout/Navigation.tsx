@@ -3,7 +3,7 @@ import { ArrowLeft, Menu, X } from 'lucide-react';
 import { NavLink, Button } from '../shared';
 import { focus } from '../../theme/tokens';
 
-type View = 'home' | 'about' | 'ramadan' | 'islamic-education-trust' | 'baitul-khair' | 'ebdurahman-foundation';
+type View = 'home' | 'about' | 'ramadan' | 'islamic-education-trust' | 'baitul-khair' | 'ebdurahman-foundation' | 'water-well' | 'educational-sponsorships' | 'skills-training' | 'orphan-empowerment' | 'sustainable-development';
 
 interface NavigationProps {
   view: View;

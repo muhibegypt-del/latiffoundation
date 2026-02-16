@@ -5,6 +5,11 @@ import { RamadanPage } from './components/RamadanPage';
 import { IslamicEducationTrustPage } from './components/IslamicEducationTrustPage';
 import { BaitulKhairPage } from './components/BaitulKhairPage';
 import { EbdurahmanFoundationPage } from './components/EbdurahmanFoundationPage';
+import { WaterWellPage } from './components/WaterWellPage';
+import { EducationalSponsorshipsPage } from './components/EducationalSponsorshipsPage';
+import { SkillsTrainingPage } from './components/SkillsTrainingPage';
+import { OrphanEmpowermentPage } from './components/OrphanEmpowermentPage';
+import { SustainableDevelopmentPage } from './components/SustainableDevelopmentPage';
 import { useScrollPosition } from './hooks/useScrollPosition';
 import { useNavigation } from './hooks/useNavigation';
 import { useLenis } from './hooks/useLenis';
@@ -28,6 +33,16 @@ export default function App() {
         return <BaitulKhairPage />;
       case 'ebdurahman-foundation':
         return <EbdurahmanFoundationPage />;
+      case 'water-well':
+        return <WaterWellPage navigateTo={navigateTo} />;
+      case 'educational-sponsorships':
+        return <EducationalSponsorshipsPage navigateTo={navigateTo} />;
+      case 'skills-training':
+        return <SkillsTrainingPage navigateTo={navigateTo} />;
+      case 'orphan-empowerment':
+        return <OrphanEmpowermentPage navigateTo={navigateTo} />;
+      case 'sustainable-development':
+        return <SustainableDevelopmentPage navigateTo={navigateTo} />;
       default:
         return <HomePage navigateTo={navigateTo} />;
     }
