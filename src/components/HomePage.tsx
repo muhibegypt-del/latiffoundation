@@ -171,12 +171,12 @@ export const HomePage = ({ navigateTo }: HomePageProps) => {
           </div>
         </Reveal>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 -mx-6 px-6 md:mx-0 md:px-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:overflow-visible scrollbar-hide">
           {focusAreas.map((area, idx) => (
             <Reveal key={idx} delay={idx * 80}>
               <button
                 onClick={() => navigateTo(area.link)}
-                className="w-full text-left group p-8 bg-stone-50 hover:bg-white border border-transparent hover:border-stone-200 hover:shadow-xl hover:shadow-stone-100/80 transition-all duration-500 rounded-lg h-full"
+                className="w-[85vw] flex-shrink-0 snap-center md:w-full text-left group p-8 bg-stone-50 hover:bg-white border border-transparent hover:border-stone-200 hover:shadow-xl hover:shadow-stone-100/80 transition-all duration-500 rounded-lg h-full"
               >
                 <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-6 transition-all duration-500 ${area.color}`}>
                   <area.icon size={20} strokeWidth={1.5} />
