@@ -159,42 +159,46 @@ export const HomePage = ({ navigateTo }: HomePageProps) => {
       </div>
 
       {/* ── 3. FOCUS AREAS GRID ─────────────────────── */}
-      <Section className="bg-white py-24">
-        <Reveal className="mb-16" stagger={100}>
-          <div className="border-b border-stone-200 pb-8">
-            <h2 className="text-4xl md:text-5xl font-light text-stone-900 mb-4 tracking-tight">
-              Where We Focus
-            </h2>
-            <p className="text-stone-500 max-w-xl">
-              Six pillars of impact — each designed to address the root causes of hardship and
-              build pathways to lasting independence.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 -mx-6 px-6 md:mx-0 md:px-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:overflow-visible scrollbar-hide">
-          {focusAreas.map((area, idx) => (
-            <button
-              key={idx}
-              onClick={() => navigateTo(area.link)}
-              className="w-[85vw] flex-shrink-0 snap-center md:w-full text-left group p-8 bg-stone-50 hover:bg-white border border-transparent hover:border-stone-200 hover:shadow-xl hover:shadow-stone-100/80 transition-all duration-500 rounded-lg h-full"
-            >
-              <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-6 transition-all duration-500 ${area.color}`}>
-                <area.icon size={20} strokeWidth={1.5} />
-              </div>
-              <div className="flex justify-between items-start">
-                <h3 className="text-lg font-semibold text-stone-900 mb-3 group-hover:text-teal-800 transition-colors">
-                  {area.title}
-                </h3>
-                <ArrowRight size={16} className="text-teal-900 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-500" />
-              </div>
-              <p className="text-stone-500 text-sm leading-relaxed">
-                {area.desc}
+      <section className="bg-white py-24">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
+          <Reveal className="mb-16" stagger={100}>
+            <div className="border-b border-stone-200 pb-8">
+              <h2 className="text-4xl md:text-5xl font-light text-stone-900 mb-4 tracking-tight">
+                Where We Focus
+              </h2>
+              <p className="text-stone-500 max-w-xl">
+                Six pillars of impact — each designed to address the root causes of hardship and
+                build pathways to lasting independence.
               </p>
-            </button>
-          ))}
+            </div>
+          </Reveal>
         </div>
-      </Section>
+
+        <div className="md:max-w-7xl md:mx-auto md:px-6 lg:px-16">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 px-6 md:px-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:overflow-visible scrollbar-hide">
+            {focusAreas.map((area, idx) => (
+              <button
+                key={idx}
+                onClick={() => navigateTo(area.link)}
+                className="w-[85vw] flex-shrink-0 snap-center md:w-full text-left group p-8 bg-stone-50 hover:bg-white border border-transparent hover:border-stone-200 hover:shadow-xl hover:shadow-stone-100/80 transition-all duration-500 rounded-lg h-full"
+              >
+                <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-6 transition-all duration-500 ${area.color}`}>
+                  <area.icon size={20} strokeWidth={1.5} />
+                </div>
+                <div className="flex justify-between items-start">
+                  <h3 className="text-lg font-semibold text-stone-900 mb-3 group-hover:text-teal-800 transition-colors">
+                    {area.title}
+                  </h3>
+                  <ArrowRight size={16} className="text-teal-900 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-500" />
+                </div>
+                <p className="text-stone-500 text-sm leading-relaxed">
+                  {area.desc}
+                </p>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <TrustStrip />
 
