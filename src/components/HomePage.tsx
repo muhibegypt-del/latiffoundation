@@ -64,16 +64,9 @@ const partners = [
   {
     name: 'Islamic Education Trust',
     abbr: 'IET',
-    logo: '/partners/iet-logo.png', // Assuming user might have this, or fallback to text if not loaded?
-    // User requested IET logo fix in PartnersPage.tsx.
-    // I will use consistent data. The old HomePage had logos. 
-    logoUrl: '/partners/baitul-khair.jpg', // Placeholder from before? No, IET was baitul-khair placeholder.
-    // I should probably use the same logic as PartnersPage if possible, but HomePage is a summary.
-    // For now I'll keep the text-based fallback or the previous placeholder if I don't have the specific IET logo file path confirmed.
-    // Use the existing array logic but updated?
-    // The previous array used baitul-khair.jpg for IET.
+    logo: '/partners/WhatsApp_Image_2026-02-15_at_6.09.35_PM_(1).jpeg',
     desc: 'Humanitarian care, Ramadan programs, and community outreach across Nigeria.',
-    hasLogo: false, // Force text fallback until we have the logo, or use text for consistency if preferred.
+    hasLogo: true,
   },
   {
     name: 'Ebadur-Rahman Foundation',

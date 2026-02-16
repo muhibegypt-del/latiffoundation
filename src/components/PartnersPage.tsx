@@ -6,9 +6,9 @@ const partners = [
     {
         name: 'Islamic Education Trust',
         abbr: 'IET',
-        logo: '/partners/baitul-khair.jpg', // Using Baitul Khair logo as requested
+        logo: '/partners/WhatsApp_Image_2026-02-15_at_6.09.35_PM_(1).jpeg',
         desc: 'Humanitarian care, Ramadan programs, and community outreach across Nigeria.',
-        hasLogo: true, // Fixed to true as requested
+        hasLogo: true,
     },
     {
         name: 'Ebadur-Rahman Foundation',
