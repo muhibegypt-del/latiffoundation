@@ -13,11 +13,11 @@ export const IslamicEducationTrustPage = () => (
             Islamic Education Trust
           </h1>
           <p className="text-xl md:text-2xl lg:text-3xl font-light text-stone-700 mb-6 max-w-3xl leading-relaxed">
-            Building bridges through education and community development for decades across Northern Nigeria.
+            Over five decades of promoting authentic Islamic knowledge and community upliftment across Nigeria.
           </p>
           <div className="max-w-3xl">
             <p className="text-lg md:text-xl text-stone-600 leading-relaxed">
-              With a legacy spanning generations, the Islamic Education Trust has been instrumental in transforming communities through sustainable education initiatives, infrastructure development, and unwavering commitment to social welfare.
+              Founded in 1969 by renowned scholars Shaykh Ahmed Lemu and Aisha Lemu, and now led by their children Shaykh Nurudeen Lemu and Maryam Lemu. Based in Minna, Nigeria, IET has played a vital role in strengthening Islamic education, interfaith understanding, and social welfare through schools, publications, and humanitarian initiatives.
             </p>
           </div>
         </Reveal>
@@ -27,13 +27,16 @@ export const IslamicEducationTrustPage = () => (
     <Section className="bg-white">
       <Reveal>
         <div className="mb-16">
-          <h2 className="text-3xl md:text-4xl font-light text-stone-900 mb-8 tracking-tight">Our Work Together</h2>
+          <h2 className="text-3xl md:text-4xl font-light text-stone-900 mb-8 tracking-tight">A Legacy of Knowledge and Service</h2>
           <div className="max-w-4xl">
             <p className="text-stone-700 leading-loose text-lg mb-6">
-              Through our partnership with the Islamic Education Trust, we are able to channel resources into established educational programs, community infrastructure, and long term development projects that create lasting impact across Northern Nigeria.
+              The Islamic Education Trust focuses on promoting authentic Islamic knowledge, training teachers and daʿwah workers, producing educational materials, and supporting community development. Through schools, publications, outreach programmes, and humanitarian initiatives, IET has strengthened Islamic education and interfaith understanding across Nigeria for over five decades.
+            </p>
+            <p className="text-stone-700 leading-loose text-lg mb-6">
+              Its humanitarian work complements its educational mission by directly supporting vulnerable communities. The Trust provides food assistance to families in need, supports orphans and disadvantaged children through welfare and educational aid, and distributes relief during times of hardship.
             </p>
             <p className="text-stone-700 leading-loose text-lg">
-              Their deep roots in the community, combined with decades of trust and expertise, make them an invaluable partner in our mission to transform relief into dignity.
+              Through collaboration with local partners, IET implements community development projects that create lasting impact. This balanced approach of knowledge and service continues to positively uplift communities across Nigeria.
             </p>
           </div>
         </div>
@@ -63,10 +66,10 @@ export const IslamicEducationTrustPage = () => (
       <Reveal>
         <div className="max-w-3xl mx-auto text-center">
           <blockquote className="text-2xl md:text-3xl font-serif text-teal-900 leading-snug mb-8 italic">
-            "Education is the foundation of lasting change, and community is where that change takes root."
+            "A legacy spanning generations, carried forward through scholarship, service, and unwavering commitment to community upliftment."
           </blockquote>
           <p className="text-stone-600 text-lg leading-relaxed">
-            Together, we are building a future where every child has access to quality education, every community has the infrastructure it needs to thrive, and every person has the opportunity to live with dignity.
+            Through our partnership with the Islamic Education Trust, we support an organization with deep roots and proven impact, channeling resources into programs that combine authentic knowledge with compassionate service to transform lives across Nigeria.
           </p>
         </div>
       </Reveal>

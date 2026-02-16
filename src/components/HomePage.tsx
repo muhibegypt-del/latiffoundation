@@ -8,7 +8,7 @@ interface HomePageProps {
 const PARTNERS = [
   {
     name: "Islamic Education Trust",
-    description: "Decades of service in Islamic education and community development across Northern Nigeria.",
+    description: "Founded in 1969 by Shaykh Ahmed Lemu and Aisha Lemu. Over five decades of promoting Islamic knowledge, training teachers, and supporting vulnerable communities across Nigeria.",
   },
   {
     name: "Baitul Khair",
