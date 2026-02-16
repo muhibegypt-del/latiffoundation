@@ -85,7 +85,7 @@ const partners = [
   {
     name: 'Baitul Khair Foundation',
     abbr: 'BKF',
-    logo: '/partners/baitul-khair.jpg',
+    logo: '/WhatsApp_Image_2026-02-15_at_6.02.21_PM_(1).jpeg',
     desc: 'Masjid construction and community development projects across The Gambia.',
     hasLogo: true,
   },
