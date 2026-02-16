@@ -63,11 +63,11 @@ export function Navigation({
         className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ease-in-out border-b ${
           isScrolled
             ? 'h-16 bg-stone-50/95 backdrop-blur-md shadow-sm border-stone-100'
-            : 'h-24 bg-transparent border-transparent' // increased height slightly for better breathing room
+            : 'h-24 bg-transparent border-transparent'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24 h-full">
-          
+
           {/* THE GRID RULER */}
           <div className="grid grid-cols-2 md:grid-cols-12 h-full">
 
@@ -100,23 +100,22 @@ export function Navigation({
                 ) : (
                   <>
                     <NavLink
-                      href="#"
-                      onClick={() => handleViewChange('about')}
-                      active={view === 'about'}
+                      href="#inspiration"
+                      onClick={() => handleNavClick('inspiration')}
                     >
-                      About
+                      Our Story
                     </NavLink>
                     <NavLink
-                      href="#projects"
-                      onClick={() => handleNavClick('projects')}
+                      href="#coalition"
+                      onClick={() => handleNavClick('coalition')}
                     >
-                      Projects
+                      Coalition
                     </NavLink>
                     <NavLink
-                      href="#legacy"
-                      onClick={() => handleNavClick('legacy')}
+                      href="#focus"
+                      onClick={() => handleNavClick('focus')}
                     >
-                      Legacy
+                      Our Focus
                     </NavLink>
                     <NavLink
                       href="#"
@@ -172,9 +171,9 @@ export function Navigation({
           <nav className={`flex flex-col space-y-2 transition-opacity duration-150 ${isNavigating ? 'opacity-50 pointer-events-none' : ''}`}>
             {view === 'home' ? (
               <>
-                <MobileNavLink onClick={() => handleViewChange('about')} disabled={isNavigating}>About</MobileNavLink>
-                <MobileNavLink onClick={() => handleNavClick('projects')} disabled={isNavigating}>Projects</MobileNavLink>
-                <MobileNavLink onClick={() => handleNavClick('legacy')} disabled={isNavigating}>Legacy</MobileNavLink>
+                <MobileNavLink onClick={() => handleNavClick('inspiration')} disabled={isNavigating}>Our Story</MobileNavLink>
+                <MobileNavLink onClick={() => handleNavClick('coalition')} disabled={isNavigating}>Coalition</MobileNavLink>
+                <MobileNavLink onClick={() => handleNavClick('focus')} disabled={isNavigating}>Our Focus</MobileNavLink>
                 <MobileNavLink onClick={() => handleViewChange('ramadan')} disabled={isNavigating}>Ramadan Appeal</MobileNavLink>
               </>
             ) : (
