@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { ArrowLeft, Menu, X } from 'lucide-react';
-import { Logo } from '../atoms/Logo';
 import { NavLink, Button } from '../shared';
 import { focus } from '../../theme/tokens';
 
@@ -90,7 +89,6 @@ export function Navigation({
                   <ArrowLeft size={20} strokeWidth={1.5} />
                 </button>
               )}
-              <Logo onClick={() => handleViewChange('home')} />
             </div>
 
             {/* 2. NAVIGATION COLUMN (Perfect Center) */}
