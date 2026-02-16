@@ -47,7 +47,7 @@ export function TrustStrip({ variant = 'light', className = '' }: TrustStripProp
                 Registered Charity
               </h4>
               <p className={`text-xs leading-relaxed ${isDark ? 'text-stone-400' : 'text-stone-500'}`}>
-                Registration No: <span className="font-mono">TLF-NG-2025</span>
+                CAC: <span className="font-mono">9295995</span>
               </p>
             </div>
           </Reveal>

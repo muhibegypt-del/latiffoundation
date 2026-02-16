@@ -2,8 +2,7 @@ import { ReactNode } from 'react';
 import { Navigation } from './Navigation';
 import { Footer } from './Footer';
 import { MoroccanPatternBackground } from '../shared';
-
-type View = 'home' | 'about' | 'ramadan';
+import { View } from '../../hooks/useNavigation';
 
 interface MainLayoutProps {
   children: ReactNode;

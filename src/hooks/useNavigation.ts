@@ -1,6 +1,31 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 
-type View = 'home' | 'about' | 'ramadan';
+export type View =
+  | 'home'
+  | 'about'
+  | 'partners'
+  | 'memorial'
+  | 'contact'
+  | 'ramadan-feeding'
+  | 'water-wells'
+  | 'education'
+  | 'skills-training'
+  | 'orphan-empowerment'
+  | 'masjid-projects';
+
+const validViews: View[] = [
+  'home',
+  'about',
+  'partners',
+  'memorial',
+  'contact',
+  'ramadan-feeding',
+  'water-wells',
+  'education',
+  'skills-training',
+  'orphan-empowerment',
+  'masjid-projects'
+];
 
 interface NavigationState {
   view: View;
@@ -15,11 +40,11 @@ export function useNavigation(): NavigationState {
   const navigationLockRef = useRef(false);
 
   useEffect(() => {
-    const hash = window.location.hash.replace('#', '');
-    if (hash === 'ramadan') {
-      setView('ramadan');
-    } else if (hash === 'about') {
-      setView('about');
+    // Valid cast because we verify existence in validViews, but TS doesn't know.
+    // We filter properly.
+    const hash = window.location.hash.slice(1);
+    if (validViews.includes(hash as View)) {
+      setView(hash as View);
     }
   }, []);
 

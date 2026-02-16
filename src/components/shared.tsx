@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, ReactNode, Children, isValidElement, cloneElement } from 'react';
+import { useState, useEffect, useRef, ReactNode, Children } from 'react';
 
 export const useScrollReveal = (threshold = 0.1) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -66,9 +66,8 @@ export const Reveal = ({ children, className = "", delay = 0, direction = "up", 
               transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
               willChange: isVisible ? 'auto' : 'transform, opacity'
             }}
-            className={`transition-all ${
-              isVisible ? "opacity-100" : "opacity-0"
-            } ${getTransformClass(isVisible)}`}
+            className={`transition-all ${isVisible ? "opacity-100" : "opacity-0"
+              } ${getTransformClass(isVisible)}`}
           >
             {child}
           </div>
@@ -86,9 +85,8 @@ export const Reveal = ({ children, className = "", delay = 0, direction = "up", 
         transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
         willChange: isVisible ? 'auto' : 'transform, opacity'
       }}
-      className={`transition-all ${
-        isVisible ? "opacity-100" : "opacity-0"
-      } ${getTransformClass(isVisible)} ${className}`}
+      className={`transition-all ${isVisible ? "opacity-100" : "opacity-0"
+        } ${getTransformClass(isVisible)} ${className}`}
     >
       {children}
     </div>
@@ -101,16 +99,16 @@ export const ZelligeSeparator = ({ className = "" }) => (
   <div className={`flex items-center gap-4 opacity-30 py-10 ${className}`} aria-hidden="true">
     <div className="h-px bg-stone-400 w-12"></div>
     <div className="flex gap-3">
-       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-teal-900"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="currentColor" /></svg>
-       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-amber-700"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="currentColor" /></svg>
-       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-teal-900"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="currentColor" /></svg>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-teal-900"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="currentColor" /></svg>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-amber-700"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="currentColor" /></svg>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-teal-900"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="currentColor" /></svg>
     </div>
     <div className="h-px bg-stone-400 w-12"></div>
   </div>
 );
 
-export const StainedGlassOverlay = () => (
-  <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+export const StainedGlassOverlay = ({ className = "" }) => (
+  <div className={`absolute inset-0 z-0 pointer-events-none overflow-hidden ${className}`}>
     <div className="absolute top-[-10%] right-[-5%] w-[50vw] h-[50vw] bg-teal-900/10 blur-[120px] rounded-full mix-blend-multiply"></div>
     <div className="absolute top-[20%] right-[10%] w-[30vw] h-[30vw] bg-amber-600/10 blur-[100px] rounded-full mix-blend-multiply"></div>
     <div className="absolute top-[-5%] left-[20%] w-[40vw] h-[40vw] bg-stone-200/50 blur-[80px] rounded-full"></div>

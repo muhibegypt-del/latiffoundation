@@ -1,7 +1,9 @@
 import { Mail, MapPin, Users, Heart } from 'lucide-react';
 import { Reveal, Section } from './shared';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 export function ContactPage() {
+  usePageTitle('Contact Us');
   return (
     <main id="main-content" className="min-h-screen pt-32 md:pt-40 pb-24">
       <Section className="bg-white">
