@@ -184,12 +184,12 @@ export const HomePage = ({ navigateTo }: HomePageProps) => (
         </div>
       </Reveal>
 
-      <div className="grid md:grid-cols-3 gap-6 lg:gap-8" role="list" aria-label="Coalition partners">
+      <div className="grid md:grid-cols-3 gap-8 lg:gap-10" role="list" aria-label="Coalition partners">
         {PARTNERS.map((partner, idx) => (
           <Reveal key={idx} delay={250 + idx * 100}>
             <article
               onClick={() => navigateTo(partner.name.toLowerCase().replace(/\s+/g, '-'))}
-              className="group cursor-pointer block h-full bg-white p-8 lg:p-10 transition-all duration-500 ease-out border border-stone-200 hover:border-teal-900/20 hover:shadow-2xl hover:shadow-teal-900/10 hover:-translate-y-1 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-900 focus-visible:ring-offset-2"
+              className="group cursor-pointer block h-full bg-white p-10 lg:p-12 transition-all duration-500 ease-out border border-stone-200 hover:border-teal-900/30 hover:shadow-2xl hover:shadow-teal-900/10 hover:-translate-y-2 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-900 focus-visible:ring-offset-2 rounded-sm"
               role="listitem"
               tabIndex={0}
               onKeyDown={(e) => {
@@ -199,22 +199,24 @@ export const HomePage = ({ navigateTo }: HomePageProps) => (
                 }
               }}
             >
-              <div className="flex items-start justify-between mb-8">
-                <div className="w-20 h-20 flex items-center justify-center transition-all duration-500 group-hover:scale-105" aria-hidden="true">
-                  <img src={partner.logo} alt={`${partner.name} logo`} className="w-full h-full object-contain" />
+              <div className="relative mb-10">
+                <div className="w-32 h-32 mx-auto flex items-center justify-center transition-all duration-500 group-hover:scale-110" aria-hidden="true">
+                  <img src={partner.logo} alt={`${partner.name} logo`} className="w-full h-full object-contain drop-shadow-sm" />
                 </div>
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true">
-                  <ArrowUpRight size={20} className="text-teal-900" />
+                <div className="absolute top-0 right-0 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 -translate-y-2 group-hover:translate-x-0 group-hover:translate-y-0" aria-hidden="true">
+                  <ArrowUpRight size={22} className="text-teal-900" strokeWidth={1.5} />
                 </div>
               </div>
-              <h4 className="text-xl lg:text-2xl font-serif text-stone-900 mb-4 group-hover:text-teal-900 transition-colors leading-tight">
-                {partner.name}
-              </h4>
-              <p className="text-stone-600 leading-relaxed text-base mb-6">
-                {partner.description}
-              </p>
-              <div className="flex items-center text-teal-900 font-medium text-xs tracking-wide uppercase opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0" aria-hidden="true">
-                Learn More <ArrowRight size={14} className="ml-2" />
+              <div className="text-center">
+                <h4 className="text-xl lg:text-2xl font-serif text-stone-900 mb-5 group-hover:text-teal-900 transition-colors leading-tight">
+                  {partner.name}
+                </h4>
+                <p className="text-stone-600 leading-relaxed text-base mb-8">
+                  {partner.description}
+                </p>
+                <div className="inline-flex items-center text-teal-900 font-medium text-xs tracking-wide uppercase opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0" aria-hidden="true">
+                  Learn More <ArrowRight size={14} className="ml-2" />
+                </div>
               </div>
             </article>
           </Reveal>
