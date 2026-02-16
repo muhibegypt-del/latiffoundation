@@ -1,4 +1,4 @@
-import { ArrowRight, Heart, Droplets, BookOpen, Wrench, Users, Sprout, UtensilsCrossed, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, Droplets, BookOpen, Wrench, Users, Sprout, UtensilsCrossed, ArrowUpRight } from 'lucide-react';
 import { Reveal, Section, Button, StainedGlassOverlay, MoroccanPatternBackground } from './shared';
 
 interface HomePageProps {
@@ -9,14 +9,17 @@ const PARTNERS = [
   {
     name: "Baitul Khair",
     description: "Founded by two sisters who began serving from their kitchen. Now operating 10 feeding points across Kano, Kaduna, and Zaria.",
+    logo: "/WhatsApp_Image_2026-02-15_at_6.02.21_PM_(1).jpeg",
   },
   {
     name: "Islamic Education Trust",
     description: "Founded in 1969 by Shaykh Ahmed Lemu and Aisha Lemu. Over five decades of promoting Islamic knowledge, training teachers, and supporting vulnerable communities across Nigeria.",
+    logo: "/WhatsApp_Image_2026-02-15_at_6.09.35_PM_(1).jpeg",
   },
   {
     name: "Ebdurahman Foundation",
     description: "A skills and learning center in Kano empowering orphans and vulnerable youth through vocational training and enterprise development.",
+    logo: "/WhatsApp_Image_2026-02-15_at_6.08.00_PM_(1).jpeg",
   },
 ];
 
@@ -197,8 +200,8 @@ export const HomePage = ({ navigateTo }: HomePageProps) => (
               }}
             >
               <div className="flex items-start justify-between mb-8">
-                <div className="w-14 h-14 rounded-full flex items-center justify-center bg-stone-50 text-teal-900 group-hover:bg-teal-950 group-hover:text-stone-50 transition-all duration-500 group-hover:scale-110" aria-hidden="true">
-                  <Heart size={22} strokeWidth={1.5} />
+                <div className="w-20 h-20 flex items-center justify-center transition-all duration-500 group-hover:scale-105" aria-hidden="true">
+                  <img src={partner.logo} alt={`${partner.name} logo`} className="w-full h-full object-contain" />
                 </div>
                 <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true">
                   <ArrowUpRight size={20} className="text-teal-900" />
