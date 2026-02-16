@@ -15,7 +15,6 @@ export default function App() {
     <MainLayout
       view={view}
       isScrolled={isScrolled}
-      showBackground={view === 'home'}
       onNavigate={navigateTo}
       onSectionScroll={scrollToSection}
       isNavigating={isNavigating}

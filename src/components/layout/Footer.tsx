@@ -10,7 +10,7 @@ interface FooterProps {
 
 export function Footer({ onNavigate, isNavigating }: FooterProps) {
   return (
-    <footer className="bg-stone-50 pt-20 pb-10 px-6 md:px-10 lg:px-16 border-t border-stone-200 relative z-10">
+    <footer className="bg-stone-50 pt-20 pb-10 px-6 md:px-10 lg:px-16 border-t border-stone-200 relative z-10" role="contentinfo">
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-4 gap-12 mb-16">
           <div className="col-span-1 md:col-span-2 pr-12">
@@ -21,7 +21,7 @@ export function Footer({ onNavigate, isNavigating }: FooterProps) {
                 ariaLabel="Go to top"
               />
             </div>
-            <p className="text-stone-500 max-w-sm leading-relaxed text-sm mb-8">
+            <p className="text-stone-600 max-w-sm leading-relaxed text-sm mb-8">
               Transforming short term relief into long term dignity. Partnering with trusted grassroots organisations to create lasting change.
             </p>
           </div>
@@ -35,12 +35,19 @@ export function Footer({ onNavigate, isNavigating }: FooterProps) {
           </FooterColumn>
 
           <FooterColumn title="Contact">
-            <li className="text-stone-600 text-sm">info@latiffoundation.org</li>
+            <li>
+              <a
+                href="mailto:info@latiffoundation.org"
+                className={`text-stone-600 hover:text-teal-900 transition-colors text-sm ${focus.ring}`}
+              >
+                info@latiffoundation.org
+              </a>
+            </li>
             <li className="text-stone-600 text-sm">Website Designed by Kin&Copy</li>
           </FooterColumn>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-end pt-8 border-t border-stone-200 text-stone-400 text-xs tracking-wide">
+        <div className="flex flex-col md:flex-row justify-between items-end pt-8 border-t border-stone-200 text-stone-500 text-xs tracking-wide">
           <div className="space-y-1">
             <p className="uppercase">&copy; {new Date().getFullYear()} The Latif Foundation.</p>
             <p>Registered in Nigeria</p>
@@ -62,9 +69,9 @@ interface FooterColumnProps {
 function FooterColumn({ title, children }: FooterColumnProps) {
   return (
     <div>
-      <h5 className="text-[10px] font-bold tracking-[0.2em] uppercase text-stone-400 mb-8">
+      <h2 className="text-xs font-bold tracking-[0.2em] uppercase text-stone-500 mb-8">
         {title}
-      </h5>
+      </h2>
       <ul className="space-y-4">{children}</ul>
     </div>
   );
@@ -82,7 +89,7 @@ function FooterLink({ onClick, children, disabled }: FooterLinkProps) {
       <button
         onClick={onClick}
         disabled={disabled}
-        className={`text-stone-600 hover:text-teal-900 transition-colors text-sm text-left ${focus.ring} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+        className={`text-stone-600 hover:text-teal-900 transition-colors text-sm text-left min-h-[44px] flex items-center ${focus.ring} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
       >
         {children}
       </button>

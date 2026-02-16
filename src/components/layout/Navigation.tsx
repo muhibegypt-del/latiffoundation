@@ -52,6 +52,14 @@ export function Navigation({
     <>
       <a
         href="#main-content"
+        onClick={(e) => {
+          e.preventDefault();
+          const main = document.getElementById('main-content');
+          if (main) {
+            main.focus();
+            main.scrollIntoView({ behavior: 'smooth' });
+          }
+        }}
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-teal-950 focus:text-white focus:rounded-md"
       >
         Skip to main content
@@ -76,7 +84,7 @@ export function Navigation({
                 <button
                   onClick={() => handleViewChange('home')}
                   disabled={isNavigating}
-                  className={`md:hidden p-2 -ml-2 text-stone-900 hover:bg-stone-100 rounded-md transition-colors ${focus.ring} ${isNavigating ? 'opacity-50 cursor-not-allowed' : ''}`}
+                  className={`md:hidden p-3 -ml-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-stone-900 hover:bg-stone-100 rounded-md transition-colors ${focus.ring} ${isNavigating ? 'opacity-50 cursor-not-allowed' : ''}`}
                   aria-label="Back to home"
                 >
                   <ArrowLeft size={20} strokeWidth={1.5} />
@@ -144,8 +152,10 @@ export function Navigation({
               {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className={`md:hidden p-2 -mr-2 text-stone-900 hover:bg-stone-100 rounded-md transition-colors ${focus.ring}`}
+                className={`md:hidden p-3 -mr-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-stone-900 hover:bg-stone-100 rounded-md transition-colors ${focus.ring}`}
                 aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-menu"
               >
                 {mobileMenuOpen ? (
                   <X size={24} strokeWidth={1.5} />
@@ -161,6 +171,10 @@ export function Navigation({
 
       {/* Mobile Menu Overlay */}
       <div
+        id="mobile-menu"
+        role="dialog"
+        aria-label="Mobile navigation menu"
+        aria-hidden={!mobileMenuOpen}
         className={`fixed inset-0 z-40 bg-stone-50 transition-all duration-500 md:hidden ${
           mobileMenuOpen
             ? 'opacity-100 pointer-events-auto'
