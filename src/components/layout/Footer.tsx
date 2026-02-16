@@ -37,7 +37,7 @@ export function Footer({ onNavigate, isNavigating }: FooterProps) {
 
           <FooterColumn title="Contact">
             <li className="text-stone-600 text-sm">info@latiffoundation.org</li>
-            <li className="text-stone-600 text-sm">Abuja, Nigeria</li>
+            <li className="text-stone-600 text-sm">Website Designed by Kin&Copy</li>
           </FooterColumn>
         </div>
 
