@@ -1,22 +1,23 @@
 import React, { useState, useEffect, useRef, ReactNode } from 'react';
-import {
-  Heart,
-  Share2,
-  MapPin,
-  ChevronDown,
-  ArrowRight,
-  ShieldCheck,
-  Users,
-  Utensils,
-  Moon,
-  Sun,
-  Check
+import { 
+  Utensils, 
+  Wheat, 
+  Check, 
+  Calendar, 
+  ArrowRight, 
+  Heart, 
+  Share2, 
+  Soup, 
+  Salad, 
+  MapPin, 
+  Users, 
+  HandHeart
 } from 'lucide-react';
 
-// --- UI Components ---
+// --- Shared Components (Inlined for Portability) ---
 
-// 1. Fade-In Animation (Subtle & Professional)
-const FadeIn = ({ children, delay = 0, className = "" }: { children: ReactNode, delay?: number, className?: string }) => {
+// 1. Reveal Animation Component
+const Reveal = ({ children, delay = 0, width = "fit-content" }: { children: ReactNode, delay?: number, width?: "fit-content" | "100%" }) => {
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -28,317 +29,432 @@ const FadeIn = ({ children, delay = 0, className = "" }: { children: ReactNode, 
           if (ref.current) observer.unobserve(ref.current);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 } // Trigger when 10% visible
     );
+
     if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
+    return () => { if (ref.current) observer.disconnect(); };
   }, [delay]);
 
   return (
-    <div
-      ref={ref}
-      className={`transition-all duration-1000 ease-out transform ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-      } motion-reduce:opacity-100 motion-reduce:translate-y-0 ${className}`}
-    >
+    <div ref={ref} style={{ width }} className={`transition-all duration-1000 ease-out transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}>
       {children}
     </div>
   );
 };
 
-// 2. Primary Action Button
-const Button = ({ children, variant = "primary", className = "", href, icon: Icon, onClick }: any) => {
-  const base = "inline-flex items-center justify-center px-8 py-4 font-medium transition-all duration-300 rounded-full tracking-wide focus:outline-none focus:ring-2 focus:ring-offset-2";
-  
-  const styles = {
-    primary: "bg-emerald-900 text-white hover:bg-emerald-800 shadow-xl shadow-emerald-900/10 hover:shadow-2xl hover:-translate-y-1",
-    secondary: "bg-white text-emerald-950 border border-emerald-100 hover:border-emerald-300 hover:bg-emerald-50 shadow-sm",
-    outline: "border-2 border-white/30 text-white hover:bg-white hover:text-emerald-900 backdrop-blur-sm"
-  };
+// 2. Blur Image Component
+const BlurImage = ({ src, alt, className, imgClassName }: { src: string, alt: string, className?: string, imgClassName?: string }) => {
+  const [isLoading, setLoading] = useState(true);
 
-  const content = (
-    <>
-      {children}
-      {Icon && <Icon size={18} className="ml-2" />}
-    </>
+  return (
+    <div className={`overflow-hidden ${className}`}>
+      <img
+        src={src}
+        alt={alt}
+        className={`transition-all duration-700 ease-in-out ${imgClassName} ${
+          isLoading ? 'scale-110 blur-xl grayscale' : 'scale-100 blur-0 grayscale-0'
+        }`}
+        onLoad={() => setLoading(false)}
+      />
+    </div>
   );
+};
+
+// 3. Button Component
+interface ButtonProps {
+  variant?: 'primary' | 'secondary' | 'outline';
+  href?: string;
+  target?: string;
+  className?: string;
+  children: ReactNode;
+  icon?: React.ComponentType<{ size?: number; className?: string }>;
+  onClick?: () => void;
+}
+
+const Button = ({ variant = 'primary', href, target, className, children, icon: Icon, ...props }: ButtonProps) => {
+  const baseStyles = "inline-flex items-center justify-center font-medium transition-all duration-300 rounded-lg tracking-wide focus:outline-none focus:ring-2 focus:ring-offset-2";
+
+  const variants = {
+    primary: "bg-teal-900 text-stone-50 hover:bg-teal-800 focus:ring-teal-900 shadow-lg shadow-teal-900/20 hover:shadow-xl hover:-translate-y-0.5",
+    secondary: "bg-stone-100 text-stone-900 hover:bg-stone-200 focus:ring-stone-500 border border-stone-200",
+    outline: "bg-transparent border border-stone-300 text-stone-600 hover:border-stone-800 hover:text-stone-900"
+  };
 
   if (href) {
     return (
-      <a 
-        href={href} 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        className={`${base} ${styles[variant as keyof typeof styles]} ${className}`}
-      >
-        {content}
+      <a href={href} target={target} className={`${baseStyles} ${variants[variant]} ${className || ''}`} {...props}>
+        {children}
+        {Icon && <Icon size={16} className="ml-2" />}
       </a>
     );
   }
 
   return (
-    <button onClick={onClick} className={`${base} ${styles[variant as keyof typeof styles]} ${className}`}>
-      {content}
+    <button className={`${baseStyles} ${variants[variant]} ${className || ''}`} {...props}>
+      {children}
+      {Icon && <Icon size={16} className="ml-2" />}
     </button>
   );
 };
 
-// 3. Progress Component
-const CampaignProgress = () => (
-  <div className="w-full">
-    <div className="flex justify-between items-end mb-3">
-      <div>
-        <span className="block text-3xl md:text-4xl font-serif text-emerald-950">£30,000</span>
-        <span className="text-xs uppercase tracking-widest text-stone-500 font-semibold">Raised of £50,000 Goal</span>
-      </div>
-      <div className="text-right">
-        <span className="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">
-          60% Complete
-        </span>
-      </div>
-    </div>
-    <div className="h-2 w-full bg-stone-200 rounded-full overflow-hidden">
-      <div className="h-full bg-emerald-800 w-[60%] rounded-full relative">
-        <div className="absolute top-0 left-0 w-full h-full bg-white/20 animate-[shimmer_2s_infinite]"></div>
-      </div>
-    </div>
+// 4. Card Component
+const Card = ({ children, className }: { children: ReactNode, className?: string }) => (
+  <div className={`bg-stone-50 p-8 rounded-xl border border-stone-100 shadow-sm ${className}`}>
+    {children}
   </div>
 );
 
-// --- Content Data ---
 
-const IMPACT_TIERS = [
-  { amount: "£10", label: "Feed a Family", desc: "Provides hot Iftar meals for one family for a day.", icon: Utensils },
-  { amount: "£50", label: "Sponsor a Week", desc: "Ensures a vulnerable household has food for 7 days.", icon: Moon },
-  { amount: "£100", label: "Community Iftar", desc: "Feeds 20 people at a local mosque gathering.", icon: Users },
-  { amount: "£500", label: "Legacy Fund", desc: "Major contribution to the distribution network.", icon: ShieldCheck },
-];
+// --- Data ---
 
 const LOCATIONS = [
-  "Lagos (Southwest)", "Kano (Northwest)", "Kaduna (Northwest)", 
-  "Maiduguri (Northeast)", "Ibadan (Southwest)", "Zaria (Northwest)"
+  { 
+    city: "Lagos", 
+    region: "Southwest"
+  },
+  { 
+    city: "Kano", 
+    region: "Northwest"
+  },
+  { 
+    city: "Kaduna", 
+    region: "Northwest"
+  },
+  { 
+    city: "Maiduguri", 
+    region: "Northeast"
+  },
+  { 
+    city: "Ibadan", 
+    region: "Southwest"
+  },
+  { 
+    city: "Zaria", 
+    region: "Northwest"
+  },
+  { 
+    city: "Bauchi", 
+    region: "Northeast"
+  },
+  { 
+    city: "Katsina", 
+    region: "Northwest"
+  },
+  { 
+    city: "Zamfara", 
+    region: "Northwest"
+  }
 ];
 
-const FAQS = [
-  { q: "Is this Zakat eligible?", a: "Yes, this campaign is fully Zakat eligible. We ensure food reaches those who qualify for Zakat distribution." },
-  { q: "How do I know the food is delivered?", a: "We value radical transparency. We post updates and photos from distribution centers in Nigeria every Friday during Ramadan." },
-  { q: "Is the payment secure?", a: "We use Square for all transactions, ensuring bank-level encryption and security for your donation." },
-];
 
-// --- Main Page ---
+// --- Main Page Component ---
 
 export function RamadanPage() {
-  const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const handleShare = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy:', err);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-stone-50 font-sans text-stone-900 selection:bg-emerald-200 selection:text-emerald-950">
+    <div className="min-h-screen bg-stone-50 relative font-sans text-stone-900 selection:bg-teal-100 selection:text-teal-900">
       
-      {/* 1. HERO SECTION: Immersive, Emotional, Clear */}
-      <section className="relative h-[90vh] min-h-[600px] flex items-center overflow-hidden">
-        {/* Abstract/Placeholder Background - Using a dark, moody overlay for text legibility */}
-        <div className="absolute inset-0 z-0">
-            <img 
-                src="https://images.unsplash.com/photo-1532334812602-53b0183b27b4?q=80&w=1200&auto=format&fit=crop"
-                alt="Background"
-                className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/95 via-emerald-900/80 to-emerald-900/40"></div>
-        </div>
-
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-12 items-center">
-          <div className="max-w-2xl">
-            <FadeIn>
-              <div className="inline-flex items-center space-x-2 text-emerald-300 mb-6 border border-emerald-700/50 rounded-full px-4 py-1.5 bg-emerald-950/30 backdrop-blur-sm">
-                <Moon size={14} className="fill-emerald-300" />
-                <span className="text-xs font-bold tracking-[0.2em] uppercase">Ramadan 2025</span>
-              </div>
-              
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif text-white leading-[1.1] mb-8">
-                Honor a Legacy.<br />
-                <span className="text-emerald-200 italic">Feed the Faithful.</span>
-              </h1>
-              
-              <p className="text-lg md:text-xl text-stone-200 mb-10 leading-relaxed font-light border-l-2 border-emerald-500 pl-6">
-                In loving memory of <strong>Abdul Latif Ayodele</strong>. Join us in providing thousands of hot meals to families across Nigeria this Ramadan. A continuous charity that transcends life.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button href="#donate" variant="secondary" className="!bg-white !text-emerald-950 !border-none">
-                  Give Sadaqah Jariyah
-                </Button>
-                <Button variant="outline" onClick={handleShare} icon={Share2}>
-                   {copied ? "Link Copied" : "Share Campaign"}
-                </Button>
-              </div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. LIVE IMPACT BAR: Trust & Data */}
-      <div className="bg-white border-b border-stone-100 relative z-20 -mt-20 mx-4 md:mx-12 rounded-xl shadow-xl p-8 md:p-12">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-                <h3 className="text-sm font-bold uppercase tracking-widest text-stone-400 mb-4">Live Campaign Impact</h3>
-                <CampaignProgress />
-            </div>
-            <div className="grid grid-cols-3 gap-4 border-t lg:border-t-0 lg:border-l border-stone-100 pt-8 lg:pt-0 lg:pl-12">
-                {[
-                    { val: "2,500+", label: "Meals Served" },
-                    { val: "9", label: "Cities Reached" },
-                    { val: "100%", label: "Donation Policy" }
-                ].map((stat, idx) => (
-                    <div key={idx}>
-                        <div className="text-2xl md:text-3xl font-serif text-emerald-900 mb-1">{stat.val}</div>
-                        <div className="text-[10px] md:text-xs uppercase tracking-widest text-stone-500">{stat.label}</div>
-                    </div>
-                ))}
-            </div>
-        </div>
-      </div>
-
-      {/* 3. MISSION SECTION: Editorial Layout */}
-      <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
-        <FadeIn>
-          <div className="grid md:grid-cols-12 gap-12 items-start">
-            <div className="md:col-span-4">
-               <h2 className="text-3xl md:text-4xl font-serif text-emerald-950 mb-6">Why This Matters</h2>
-               <div className="h-1 w-20 bg-emerald-600 mb-6"></div>
-               <p className="text-stone-600 leading-relaxed mb-6">
-                 Hunger doesn't pause for Ramadan. In fact, for many families in Nigeria, the anxiety of an empty table weighs heaviest when the sun sets.
-               </p>
-               <p className="text-stone-600 leading-relaxed">
-                 We established this fund to turn that anxiety into relief. By partnering with trusted community leaders in <span className="text-emerald-800 font-semibold">Lagos, Kano, and Maiduguri</span>, we ensure your donation transforms directly into hot rice, stew, and dates for those who need it most.
-               </p>
-            </div>
-            
-            <div className="md:col-span-8 grid sm:grid-cols-2 gap-6">
-                <div className="bg-stone-100 p-8 rounded-2xl">
-                    <Sun className="text-emerald-600 mb-4" size={32} />
-                    <h3 className="font-serif text-xl text-emerald-950 mb-3">The Spiritual Reward</h3>
-                    <p className="text-sm text-stone-600 leading-relaxed">
-                        The Prophet (saw) said: "Whoever feeds a fasting person will have a reward like his, without that detracting from the reward of the fasting person in the slightest."
-                    </p>
-                </div>
-                <div className="bg-emerald-900 p-8 rounded-2xl text-stone-100">
-                    <Heart className="text-emerald-400 mb-4" size={32} />
-                    <h3 className="font-serif text-xl text-white mb-3">The Legacy</h3>
-                    <p className="text-sm text-emerald-100/80 leading-relaxed">
-                        This is Sadaqah Jariyah for Abdul Latif. Every grain of rice served is a prayer for his peace, and a testament to the life he lived.
-                    </p>
-                </div>
-            </div>
-          </div>
-        </FadeIn>
-      </section>
-
-      {/* 4. DONATION TIERS: Tangible Impact (The Core) */}
-      <section id="donate" className="py-24 bg-stone-100 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-                <h2 className="text-4xl md:text-5xl font-serif text-emerald-950 mb-6">Choose Your Impact</h2>
-                <p className="text-lg text-stone-600">Select a donation tier below. 100% of your contribution goes directly to food purchasing and distribution costs.</p>
+      <div className="relative z-10 pt-24 pb-24 md:pt-32 md:pb-32 max-w-6xl mx-auto px-6 md:px-10">
+        
+        {/* Header Section */}
+        <Reveal width="100%">
+          <header className="text-center mb-16 md:mb-24">
+            <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-teal-50 text-teal-900 text-[10px] font-bold tracking-widest uppercase mb-8 border border-teal-100">
+              <span className="w-1.5 h-1.5 bg-teal-600 rounded-full mr-2 animate-pulse"></span>
+              Ramadan 2025 Campaign
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {IMPACT_TIERS.map((tier, idx) => (
-                    <FadeIn key={idx} delay={idx * 100}>
-                        <a 
-                            href="https://checkout.square.site/merchant/3DEDY4EJFT8XE/checkout/NMQELHMQI4OJIS5WF3VOWQIS" 
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group block h-full bg-white p-8 rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-stone-200 hover:border-emerald-500 relative overflow-hidden"
-                        >
-                            <div className="absolute top-0 right-0 p-16 bg-emerald-50 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-emerald-100 transition-colors"></div>
-                            
-                            <div className="relative z-10">
-                                <div className="w-12 h-12 bg-emerald-100 text-emerald-800 rounded-lg flex items-center justify-center mb-6 group-hover:bg-emerald-800 group-hover:text-white transition-colors">
-                                    <tier.icon size={24} />
-                                </div>
-                                <h3 className="text-3xl font-serif text-emerald-950 mb-2">{tier.amount}</h3>
-                                <div className="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-4">{tier.label}</div>
-                                <p className="text-sm text-stone-500 mb-8 leading-relaxed">{tier.desc}</p>
-                                
-                                <div className="flex items-center text-emerald-800 font-medium group-hover:translate-x-2 transition-transform">
-                                    Donate Now <ArrowRight size={16} className="ml-2" />
-                                </div>
-                            </div>
-                        </a>
-                    </FadeIn>
-                ))}
-            </div>
+            <h1 className="text-4xl md:text-5xl lg:text-7xl font-serif text-stone-900 mb-8 leading-[1.1] tracking-tight max-w-4xl mx-auto">
+              Turning Our Grief into His Reward: A Sadaqah Jariyah for Abdul Latif Ayedole
+            </h1>
 
-            <div className="mt-12 text-center">
-                <p className="text-stone-500 text-sm flex items-center justify-center gap-2">
-                    <ShieldCheck size={16} className="text-emerald-600" />
-                    Secure payment processing via Square. Instant tax receipt provided.
+            <div className="w-px h-24 bg-gradient-to-b from-stone-300 to-transparent mx-auto mt-12"></div>
+          </header>
+        </Reveal>
+
+        {/* Hero Image Section */}
+        <Reveal delay={150} width="100%">
+          <div className="group relative w-full mb-16 md:mb-24">
+            <div className="absolute -inset-1 bg-gradient-to-r from-teal-100 to-stone-100 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+            <div className="relative aspect-[16/9] md:aspect-[21/9] overflow-hidden rounded-2xl shadow-2xl shadow-stone-200/50">
+              <BlurImage
+                src="https://images.unsplash.com/photo-1532334812602-53b0183b27b4?q=80&w=2670&auto=format&fit=crop"
+                alt="Community gathering for Iftar"
+                className="absolute inset-0 w-full h-full"
+                imgClassName="w-full h-full object-cover object-center transform group-hover:scale-105 transition duration-[1.5s]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90"></div>
+              <div className="absolute bottom-6 left-6 md:bottom-12 md:left-12 text-white max-w-2xl">
+                <p className="text-xs font-bold tracking-widest uppercase opacity-80 mb-3 text-teal-100">In Loving Memory</p>
+                <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl mb-3 leading-tight">
+                  Abdul Latif Ayedole
+                </h2>
+                <p className="font-sans text-sm md:text-lg tracking-wide opacity-90 font-light max-w-lg">
+                  May Allah grant him Jannatul Firdaus and widen his grave.
                 </p>
+              </div>
             </div>
-        </div>
-      </section>
+          </div>
+        </Reveal>
 
-      {/* 5. LOCATIONS & FAQ: Compact & Clean */}
-      <section className="py-24 px-6 md:px-12 max-w-4xl mx-auto">
-        <FadeIn>
-            <div className="mb-20">
-                <h3 className="text-center font-serif text-2xl text-emerald-950 mb-8">Operating In</h3>
-                <div className="flex flex-wrap justify-center gap-3">
-                    {LOCATIONS.map((loc, i) => (
-                        <span key={i} className="px-4 py-2 bg-white border border-stone-200 rounded-full text-sm text-stone-600 flex items-center gap-2">
-                            <MapPin size={14} className="text-emerald-600" /> {loc}
-                        </span>
-                    ))}
+        {/* Narrative Section */}
+        <Reveal delay={200} width="100%">
+          <div className="mx-auto font-sans text-stone-600 mb-24 max-w-3xl px-2 md:px-0">
+            <p className="text-xl md:text-2xl leading-relaxed mb-8 text-stone-800 font-light">
+              <span className="float-left text-6xl md:text-7xl font-serif text-teal-900 leading-[0.75] mr-4 mt-1">W</span>
+              <span className="block">hen the sun sets this Ramadan, most of us will reach for water and dates without a second thought. But for thousands of families, the call to prayer brings a knot of panic—the heartbreaking silence of an empty kitchen.</span>
+            </p>
+            <p className="text-lg md:text-xl leading-relaxed mb-8">
+              We cannot bring our brother Abdul Latif back, but we can send light to his grave.
+            </p>
+            <p className="text-lg md:text-xl leading-relaxed mb-8 pl-6 border-l-2 border-teal-600/30 italic text-stone-500">
+              We are raising funds to provide daily hot cooked meals for vulnerable households throughout Ramadan across Nigeria—the country our dear brother Abdul Latif Ayodele <span className="font-semibold text-teal-900">originated from</span>, the country that he <span className="font-semibold text-teal-900">loved</span>, the country he would <span className="font-semibold text-teal-900">visit regularly</span>, and the country <span className="font-semibold text-teal-900">where he passed away</span>.
+            </p>
+            <p className="text-lg md:text-xl leading-relaxed mb-8">
+              These meals will reach widows who have no support, elderly believers with no income, and children who wait all day for a meal that might not come.
+            </p>
+            <p className="text-lg md:text-xl leading-relaxed">
+              Every time a family gathers around a hot meal provided by this donation, and every time they raise their hands in Du'a after a full stomach, that blessing is written for our brother.
+            </p>
+          </div>
+        </Reveal>
+
+        {/* NEW: Distribution Network Section (UPDATED: Non-Profit Friendly & Clean) */}
+        <Reveal delay={250} width="100%">
+          <div className="mb-32">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-stone-200 pb-8 gap-6">
+              <div>
+                <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-teal-800 mb-3 flex items-center gap-2">
+                  <HandHeart size={14} className="text-teal-600" />
+                  Our Impact
+                </h3>
+                <h2 className="text-3xl md:text-4xl font-serif text-stone-900 max-w-md leading-tight">
+                  Communities We Are Serving
+                </h2>
+              </div>
+              <div className="text-right hidden md:block">
+                 <p className="text-sm text-stone-500">Ramadan 2025</p>
+                 <p className="text-xs font-medium text-stone-400 mt-1">Reaching the Most Vulnerable</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {LOCATIONS.map((loc, idx) => (
+                <div key={idx} className="group bg-white p-5 rounded-xl border border-stone-100 hover:border-teal-200 hover:shadow-lg transition-all duration-300 relative overflow-hidden flex items-center">
+                  
+                  {/* Softer top accent */}
+                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-teal-500/20 to-stone-200/20 group-hover:from-teal-500 group-hover:to-teal-400 transition-all duration-500"></div>
+                  
+                  <div className="flex items-center gap-4 w-full">
+                    <div className="p-3 bg-stone-50 rounded-full group-hover:bg-teal-50 transition-colors flex-shrink-0">
+                      <MapPin size={20} className="text-stone-400 group-hover:text-teal-700 transition-colors" />
+                    </div>
+                    <div className="flex flex-col justify-center">
+                      <h3 className="font-serif text-xl text-stone-800 group-hover:text-teal-900 transition-colors leading-tight mb-0.5">{loc.city}</h3>
+                      <p className="text-[10px] font-bold text-stone-400 uppercase tracking-widest">{loc.region}</p>
+                    </div>
+                  </div>
                 </div>
+              ))}
             </div>
+            
+            <div className="mt-8 text-center">
+               <p className="text-xs text-stone-400 flex items-center justify-center gap-2 font-medium">
+                 <Users size={14} className="text-teal-600" />
+                 <span>Partnering with trusted local community leaders to ensure every meal reaches those in need.</span>
+               </p>
+            </div>
+          </div>
+        </Reveal>
 
-            <div className="border-t border-stone-200 pt-16">
-                <h2 className="font-serif text-3xl text-emerald-950 mb-10 text-center">Common Questions</h2>
-                <div className="space-y-4">
-                    {FAQS.map((faq, idx) => (
-                        <div key={idx} className="border border-stone-200 rounded-lg overflow-hidden">
-                            <button 
-                                onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
-                                className="w-full flex items-center justify-between p-6 text-left hover:bg-stone-50 transition-colors"
-                            >
-                                <span className="font-medium text-emerald-950">{faq.q}</span>
-                                <ChevronDown size={20} className={`text-stone-400 transition-transform ${activeFaq === idx ? 'rotate-180' : ''}`} />
-                            </button>
-                            <div className={`overflow-hidden transition-all duration-300 ${activeFaq === idx ? 'max-h-40' : 'max-h-0'}`}>
-                                <div className="p-6 pt-0 text-stone-600 text-sm leading-relaxed">
-                                    {faq.a}
-                                </div>
-                            </div>
-                        </div>
-                    ))}
+        {/* Action Grid */}
+        <Reveal delay={300} width="100%">
+          <div className="grid md:grid-cols-2 gap-8 items-stretch">
+            
+            {/* Left Card: The Pack */}
+            <Card className="flex flex-col h-full relative overflow-hidden">
+              <div className="flex items-center gap-3 mb-8">
+                <div className="p-3 bg-white rounded-full shadow-sm border border-stone-100 text-teal-900">
+                  <Utensils size={20} />
                 </div>
-            </div>
-        </FadeIn>
-      </section>
+                <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-stone-500">
+                  The Meal Pack
+                </h3>
+              </div>
+              
+              <ul className="space-y-4 flex-grow relative z-10">
+                {[
+                  { name: "Freshly Cooked Rice & Grains", icon: Wheat, detail: "Steaming hot staples prepared daily to provide lasting energy." },
+                  { name: "Hot Protein Dishes", icon: Soup, detail: "Nutritious meat or lentil stews, lovingly prepared." },
+                  { name: "Fresh Vegetables & Sides", icon: Salad, detail: "Balanced meals with nutritious accompaniments." },
+                  { name: "Iftar Essentials (Dates)", icon: Calendar, detail: "To break their fast with dignity, following the Sunnah." }
+                ].map((item, idx) => (
+                  <li key={idx} className="group flex flex-col p-4 rounded-lg bg-white border border-stone-100 hover:border-teal-100 hover:shadow-md transition-all duration-300">
+                    <div className="flex items-center gap-4 mb-2">
+                      <div className="text-stone-300 group-hover:text-teal-600 transition-colors">
+                        <item.icon size={18} />
+                      </div>
+                      <span className="text-stone-800 font-semibold text-sm">{item.name}</span>
+                    </div>
+                    <p className="text-xs text-stone-500 leading-relaxed ml-10">{item.detail}</p>
+                  </li>
+                ))}
+              </ul>
+              
+              <div className="mt-8 pt-6 border-t border-stone-100 text-center">
+                <p className="text-xs text-stone-500 font-serif mb-2">
+                  Hot meals delivered daily throughout the blessed month.
+                </p>
+              </div>
+            </Card>
 
-      {/* 6. FOOTER: Minimalist */}
-      <footer className="bg-emerald-950 text-emerald-100/60 py-16 px-6 text-center">
-        <div className="max-w-md mx-auto">
-            <Moon className="mx-auto text-emerald-400 mb-6" size={32} />
-            <p className="font-serif text-xl text-emerald-50 mb-8 italic">"The best of you are those who feed others."</p>
-            
-            <div className="flex justify-center gap-8 text-xs font-bold tracking-widest uppercase mb-12">
-                <a href="#" className="hover:text-white transition-colors">Transparency</a>
-                <a href="#" className="hover:text-white transition-colors">Contact</a>
-                <a href="#" className="hover:text-white transition-colors">Privacy</a>
-            </div>
-            
-            <div className="text-xs text-emerald-900 bg-emerald-900/50 inline-block px-4 py-2 rounded-lg">
-                © 2025 Abdul Latif Ayodele Memorial Fund. All rights reserved.
-            </div>
-        </div>
-      </footer>
+            {/* Right Card: The Donation */}
+            <Card className="flex flex-col justify-between relative overflow-hidden bg-gradient-to-b from-stone-50 to-white">
+               {/* Background Texture for Card */}
+               <div className="absolute top-0 right-0 p-32 bg-teal-50 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+
+               <div>
+                 <div className="flex items-center justify-between mb-8 relative z-10">
+                   <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-stone-500">
+                     Campaign Status
+                   </h3>
+                   <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-teal-700 bg-teal-50 px-2 py-1 rounded">
+                     <div className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse"></div>
+                     Live
+                   </span>
+                 </div>
+
+                 <div className="text-center py-4 mb-6 space-y-4">
+                   <div className="bg-teal-50 border border-teal-100 rounded-lg p-4 opacity-50 grayscale">
+                     <div className="flex items-center justify-center gap-2 mb-2">
+                       <Check size={14} className="text-teal-800" strokeWidth={3} />
+                       <span className="text-xs font-bold tracking-widest uppercase text-teal-800">
+                         Goal 1: Achieved
+                       </span>
+                     </div>
+                     <p className="text-xl font-serif text-teal-900/60 mb-1">£10,000</p>
+                   </div>
+
+                   <div className="relative h-4">
+                     <div className="absolute inset-0 flex items-center justify-center">
+                       <div className="h-full w-px bg-stone-200"></div>
+                     </div>
+                   </div>
+
+                   <div className="bg-teal-50 border border-teal-100 rounded-lg p-4 opacity-60 grayscale">
+                     <div className="flex items-center justify-center gap-2 mb-2">
+                       <Check size={14} className="text-teal-800" strokeWidth={3} />
+                       <span className="text-xs font-bold tracking-widest uppercase text-teal-800">
+                         Goal 2: Achieved
+                       </span>
+                     </div>
+                     <p className="text-xl font-serif text-teal-900/70 mb-1">£25,000</p>
+                   </div>
+
+                   <div className="relative h-4">
+                     <div className="absolute inset-0 flex items-center justify-center">
+                       <div className="h-full w-px bg-stone-200"></div>
+                     </div>
+                   </div>
+
+                   <div className="bg-teal-50 border border-teal-100 rounded-lg p-4 opacity-75">
+                     <div className="flex items-center justify-center gap-2 mb-2">
+                       <Check size={14} className="text-teal-800" strokeWidth={3} />
+                       <span className="text-xs font-bold tracking-widest uppercase text-teal-800">
+                         Goal 3: Achieved
+                       </span>
+                     </div>
+                     <p className="text-xl font-serif text-teal-900/80 mb-1">£30,000</p>
+                   </div>
+
+                   <div className="relative h-4">
+                     <div className="absolute inset-0 flex items-center justify-center">
+                        <ArrowRight size={16} className="text-stone-300 transform rotate-90" />
+                     </div>
+                   </div>
+
+                   <div className="bg-white border-2 border-teal-600 rounded-lg p-6 shadow-xl relative z-20 transform hover:scale-105 transition-transform duration-300">
+                     <p className="text-xs font-bold tracking-widest uppercase text-teal-800 mb-2">Current Extended Goal</p>
+                     <span className="block text-5xl md:text-6xl font-serif text-stone-900 mb-2">
+                       £50,000
+                     </span>
+                     <p className="text-stone-500 text-xs uppercase tracking-wide">Help us reach this milestone</p>
+
+                     <div className="mt-4 w-full bg-stone-100 rounded-full h-2 overflow-hidden">
+                        <div className="bg-teal-600 h-full rounded-full" style={{ width: '60%' }}></div>
+                     </div>
+                     <p className="text-[10px] text-right mt-1 text-teal-700 font-medium">60% Funded</p>
+                   </div>
+                 </div>
+               </div>
+
+               <div className="space-y-4 relative z-10 mt-6">
+                 <div className="text-center mb-6 px-2">
+                   <p className="text-base font-serif text-stone-700 leading-relaxed mb-3">
+                     Feed a family. Honor a brother.<br />Make his legacy eternal.
+                   </p>
+                   <p className="text-xs text-stone-500 leading-relaxed">
+                     Every donation continues to benefit Abdul Latif in his grave. This is the sadaqah that never stops giving.
+                   </p>
+                 </div>
+
+                 <Button
+                    variant="primary"
+                    href="https://checkout.square.site/merchant/3DEDY4EJFT8XE/checkout/NMQELHMQI4OJIS5WF3VOWQIS"
+                    target="_blank"
+                    className="!w-full !px-8 !py-5 text-lg"
+                    icon={Heart}
+                  >
+                    Give Donation
+                  </Button>
+
+                  <Button
+                    variant="secondary"
+                    className="!w-full !px-8 !py-4 text-sm"
+                    icon={Share2}
+                    onClick={handleShare}
+                  >
+                    {copied ? 'Link Copied!' : 'Share Campaign'}
+                  </Button>
+
+                  <p className="pt-4 text-[10px] text-stone-400 uppercase tracking-widest flex items-center justify-center gap-2 opacity-70">
+                    <Heart size={12} className="text-teal-600 fill-teal-600" />
+                    Secure payment via Square
+                  </p>
+               </div>
+            </Card>
+
+          </div>
+        </Reveal>
+
+        {/* Footer */}
+        <footer className="mt-32 text-center border-t border-stone-100 pt-12">
+           <p className="font-serif text-stone-400 text-lg mb-4 italic">"The best of you are those who feed others."</p>
+           <div className="flex justify-center items-center gap-6 mb-8 text-stone-300">
+              <span className="text-xs uppercase tracking-widest hover:text-stone-500 cursor-pointer">Transparency</span>
+              <span className="text-xs uppercase tracking-widest hover:text-stone-500 cursor-pointer">Privacy</span>
+              <span className="text-xs uppercase tracking-widest hover:text-stone-500 cursor-pointer">Contact</span>
+           </div>
+           <p className="text-xs text-stone-300 uppercase tracking-widest mb-2">Latif Foundation © 2025</p>
+           <p className="text-xs text-stone-400 flex items-center justify-center gap-2">
+             <MapPin size={12} />
+             Abuja, Nigeria
+           </p>
+        </footer>
+
+      </div>
     </div>
   );
 }
