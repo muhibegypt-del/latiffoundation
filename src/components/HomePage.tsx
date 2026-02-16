@@ -12,11 +12,11 @@ const PARTNERS = [
   },
   {
     name: "Baitul Khair",
-    description: "Trusted grassroots organisation delivering direct relief and welfare to vulnerable communities.",
+    description: "Founded by two sisters who began serving from their kitchen. Now operating 10 feeding points across Kano, Kaduna, and Zaria.",
   },
   {
     name: "Ebdurahman Foundation",
-    description: "Dedicated to empowerment and sustainable development in underserved regions.",
+    description: "A skills and learning center in Kano empowering orphans and vulnerable youth through vocational training and enterprise development.",
   },
 ];
 

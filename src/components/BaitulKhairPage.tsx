@@ -10,14 +10,14 @@ export const BaitulKhairPage = () => (
             <span className="text-teal-900 font-bold tracking-widest uppercase text-xs">Coalition Partner</span>
           </div>
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif text-stone-900 mb-8 max-w-4xl leading-tight">
-            Baitul Khair
+            Baitul Khair Foundation
           </h1>
           <p className="text-xl md:text-2xl lg:text-3xl font-light text-stone-700 mb-6 max-w-3xl leading-relaxed">
-            Delivering direct relief and welfare to vulnerable communities with compassion and integrity.
+            From a kitchen in Kano to 10 feeding points serving thousands across Northern Nigeria.
           </p>
           <div className="max-w-3xl">
             <p className="text-lg md:text-xl text-stone-600 leading-relaxed">
-              As a trusted grassroots organisation, Baitul Khair has built deep relationships within the communities they serve, ensuring that every contribution reaches those who need it most with dignity and respect.
+              Founded by two sisters, Hadiza Muhammad and Sadiya Muhammad, who began by personally preparing and distributing meals from their own kitchen. What started as a simple act of service has grown into a trusted grassroots humanitarian initiative serving communities across Kano, Kaduna, and Zaria.
             </p>
           </div>
         </Reveal>
@@ -27,13 +27,16 @@ export const BaitulKhairPage = () => (
     <Section className="bg-white">
       <Reveal>
         <div className="mb-16">
-          <h2 className="text-3xl md:text-4xl font-light text-stone-900 mb-8 tracking-tight">Our Partnership</h2>
+          <h2 className="text-3xl md:text-4xl font-light text-stone-900 mb-8 tracking-tight">A Story of Sincerity and Growth</h2>
           <div className="max-w-4xl">
             <p className="text-stone-700 leading-loose text-lg mb-6">
-              Baitul Khair operates at the heart of vulnerable communities, providing immediate relief while building pathways toward long term stability. Their grassroots approach ensures transparency, accountability, and genuine impact.
+              The Baitul Khair Foundation began with a simple but powerful intention: to serve their community during Ramadan. What started as personally preparing and distributing meals for neighbours and those in need quickly grew as more people became aware of their sincerity, dedication, and impact.
+            </p>
+            <p className="text-stone-700 leading-loose text-lg mb-6">
+              Today, the foundation operates 10 feeding points across Kano, Kaduna, and Zaria, providing daily Ramadan meals to thousands of fasting individuals. Through volunteer support and community contributions, Baitul Khair Foundation continues to embody the spirit of compassion and service.
             </p>
             <p className="text-stone-700 leading-loose text-lg">
-              Through our partnership, we amplify their reach, enabling them to serve more families, provide more meals, and create more opportunities for those facing hardship.
+              Beyond Ramadan feeding, the foundation supports water projects and empowerment schemes, addressing both immediate needs and long term sustainability. Through these initiatives, Baitul Khair Foundation helps individuals and families build more stable and dignified lives.
             </p>
           </div>
         </div>
@@ -63,10 +66,10 @@ export const BaitulKhairPage = () => (
       <Reveal>
         <div className="max-w-3xl mx-auto text-center">
           <blockquote className="text-2xl md:text-3xl font-serif text-teal-900 leading-snug mb-8 italic">
-            "True welfare is not just about meeting immediate needs, but restoring hope and dignity to those we serve."
+            "Small acts of sincerity can grow into initiatives that nourish entire communities."
           </blockquote>
           <p className="text-stone-600 text-lg leading-relaxed">
-            With Baitul Khair, we ensure that relief reaches the most vulnerable with compassion, efficiency, and respect, creating a foundation for sustainable change.
+            Through our partnership with Baitul Khair Foundation, we amplify the power of grassroots compassion, ensuring that relief reaches those who need it most with dignity, transparency, and lasting impact.
           </p>
         </div>
       </Reveal>

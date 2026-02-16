@@ -10,14 +10,14 @@ export const EbdurahmanFoundationPage = () => (
             <span className="text-teal-900 font-bold tracking-widest uppercase text-xs">Coalition Partner</span>
           </div>
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif text-stone-900 mb-8 max-w-4xl leading-tight">
-            Ebdurahman Foundation
+            Ebadur Rahman Foundation Skills and Learning Center
           </h1>
           <p className="text-xl md:text-2xl lg:text-3xl font-light text-stone-700 mb-6 max-w-3xl leading-relaxed">
-            Empowering communities through sustainable development and transformative initiatives.
+            Equipping orphans and vulnerable youth with skills for independence and dignity.
           </p>
           <div className="max-w-3xl">
             <p className="text-lg md:text-xl text-stone-600 leading-relaxed">
-              Dedicated to creating lasting change in underserved regions, the Ebdurahman Foundation focuses on holistic empowerment programs that address immediate needs while building capacity for future self sufficiency.
+              A community focused traineeship and empowerment centre in Kano, Nigeria, founded by Hajiya Batulu Bashir Ahmad Galadanci, daughter of the Grand Qadi of Kano. Rather than short term aid, the centre provides meaningful, long term empowerment through vocational training and enterprise development.
             </p>
           </div>
         </Reveal>
@@ -27,13 +27,16 @@ export const EbdurahmanFoundationPage = () => (
     <Section className="bg-white">
       <Reveal>
         <div className="mb-16">
-          <h2 className="text-3xl md:text-4xl font-light text-stone-900 mb-8 tracking-tight">Building Sustainable Futures</h2>
+          <h2 className="text-3xl md:text-4xl font-light text-stone-900 mb-8 tracking-tight">Empowerment Through Skills and Enterprise</h2>
           <div className="max-w-4xl">
             <p className="text-stone-700 leading-loose text-lg mb-6">
-              The Ebdurahman Foundation brings a comprehensive approach to community development, combining immediate relief with strategic long term programs that empower individuals and strengthen entire communities.
+              The centre offers comprehensive vocational and educational programs designed to equip young people with practical skills that enable them to become independent and self sustaining. Programs include English language courses, ICT and computer skills training, and hands on instruction in trades such as tailoring and shoemaking.
+            </p>
+            <p className="text-stone-700 leading-loose text-lg mb-6">
+              These trainings prepare students not just for employment, but to establish their own businesses and livelihoods. Upon completion, graduates receive crucial start up support, including tools, equipment, and financial assistance to launch their ventures.
             </p>
             <p className="text-stone-700 leading-loose text-lg">
-              Our partnership enables the expansion of their sustainable development initiatives, reaching more communities and creating more opportunities for those striving toward independence and dignity.
+              Through this holistic approach combining education, skills training, and enterprise development, the Ebadur Rahman Foundation Skills and Learning Center works to break cycles of dependency and empower young people to sustain themselves with dignity and confidence.
             </p>
           </div>
         </div>
@@ -58,10 +61,10 @@ export const EbdurahmanFoundationPage = () => (
       <Reveal>
         <div className="max-w-3xl mx-auto text-center">
           <blockquote className="text-2xl md:text-3xl font-serif text-teal-900 leading-snug mb-8 italic">
-            "Sustainable development is not just about resources, it's about unlocking potential and building capacity."
+            "True empowerment means breaking cycles of dependency and building capacity for independence."
           </blockquote>
           <p className="text-stone-600 text-lg leading-relaxed">
-            Through the Ebdurahman Foundation, we invest in programs that create lasting transformation, ensuring communities have the tools, knowledge, and support to thrive for generations to come.
+            Through our partnership with the Ebadur Rahman Foundation Skills and Learning Center, we invest in the next generation, ensuring orphans and vulnerable youth have the skills, tools, and support they need to build dignified, self sustaining lives.
           </p>
         </div>
       </Reveal>
