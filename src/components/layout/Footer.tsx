@@ -1,7 +1,7 @@
-import { Shield } from 'lucide-react';
 import { Logo } from '../atoms/Logo';
 import { focus } from '../../theme/tokens';
-import { View } from '../../hooks/useNavigation';
+
+type View = 'home' | 'about' | 'ramadan';
 
 interface FooterProps {
   onNavigate: (view: View) => void;
@@ -27,24 +27,12 @@ export function Footer({ onNavigate, isNavigating }: FooterProps) {
             </p>
           </div>
 
-          <FooterColumn title="Programs">
-            <FooterLink onClick={() => onNavigate('ramadan-feeding')} disabled={isNavigating}>Ramadan Feeding</FooterLink>
-            <FooterLink onClick={() => onNavigate('water-wells')} disabled={isNavigating}>Water Wells</FooterLink>
-            <FooterLink onClick={() => onNavigate('education')} disabled={isNavigating}>Education</FooterLink>
-            <FooterLink onClick={() => onNavigate('skills-training')} disabled={isNavigating}>Skills Training</FooterLink>
-            <FooterLink onClick={() => onNavigate('orphan-empowerment')} disabled={isNavigating}>Orphan Empowerment</FooterLink>
-            <FooterLink onClick={() => onNavigate('masjid-projects')} disabled={isNavigating}>Masjid Projects</FooterLink>
-          </FooterColumn>
-
-          <FooterColumn title="Organization">
-            <FooterLink onClick={() => onNavigate('about')} disabled={isNavigating}>About Us</FooterLink>
-            <FooterLink onClick={() => onNavigate('partners')} disabled={isNavigating}>Partners</FooterLink>
-            <FooterLink onClick={() => onNavigate('memorial')} disabled={isNavigating}>In Memoriam</FooterLink>
-            <FooterLink onClick={() => onNavigate('contact')} disabled={isNavigating}>Contact</FooterLink>
-            <li className="text-stone-600 text-sm flex items-center gap-2 mt-4">
-              <Shield size={12} className="text-teal-900" />
-              CAC: 9295995
-            </li>
+          <FooterColumn title="Explore">
+            <FooterLink onClick={() => onNavigate('home')} disabled={isNavigating}>Home</FooterLink>
+            <FooterLink onClick={() => onNavigate('about')} disabled={isNavigating}>About</FooterLink>
+            <FooterLink onClick={() => onNavigate('ramadan')} disabled={isNavigating}>
+              Ramadan Appeal
+            </FooterLink>
           </FooterColumn>
 
           <FooterColumn title="Contact">
