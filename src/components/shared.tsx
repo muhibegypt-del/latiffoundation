@@ -117,7 +117,7 @@ export const StainedGlassOverlay = ({ className = "" }) => (
 
 export const MoroccanPatternBackground = () => (
   <div
-    className="fixed inset-0 z-0 pointer-events-none mix-blend-multiply"
+    className="absolute inset-0 z-0 pointer-events-none mix-blend-multiply"
     aria-hidden="true"
     style={{
       opacity: 0.35,

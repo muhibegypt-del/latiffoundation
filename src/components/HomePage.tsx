@@ -1,5 +1,5 @@
 import { ArrowRight, Heart, ArrowUpRight, BookOpen, Droplets, Users, GraduationCap, Wrench, Home, Shield, Handshake } from 'lucide-react';
-import { Reveal, Section, Button, StainedGlassOverlay } from './shared';
+import { Reveal, Section, Button, StainedGlassOverlay, MoroccanPatternBackground } from './shared';
 // Removed BlurImage import as In Memoriam section is removed
 import { TrustStrip } from './TrustStrip';
 import { View } from '../hooks/useNavigation';
@@ -92,7 +92,8 @@ export const HomePage = ({ navigateTo }: HomePageProps) => {
   return (
     <>
       {/* ── 1. HERO ─────────────────────────────────── */}
-      <section id="main-content" className="relative min-h-screen flex items-center pt-32 md:pt-20 overflow-hidden">
+      <section id="main-content" className="relative min-h-screen flex items-center pt-32 md:pt-20 overflow-hidden isolate bg-stone-50">
+        <MoroccanPatternBackground />
         <StainedGlassOverlay />
         <Section className="relative z-10 flex flex-col justify-center h-full">
           <Reveal stagger={150}>
@@ -173,25 +174,24 @@ export const HomePage = ({ navigateTo }: HomePageProps) => {
 
         <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 -mx-6 px-6 md:mx-0 md:px-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:overflow-visible scrollbar-hide">
           {focusAreas.map((area, idx) => (
-            <Reveal key={idx} delay={idx * 80}>
-              <button
-                onClick={() => navigateTo(area.link)}
-                className="w-[85vw] flex-shrink-0 snap-center md:w-full text-left group p-8 bg-stone-50 hover:bg-white border border-transparent hover:border-stone-200 hover:shadow-xl hover:shadow-stone-100/80 transition-all duration-500 rounded-lg h-full"
-              >
-                <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-6 transition-all duration-500 ${area.color}`}>
-                  <area.icon size={20} strokeWidth={1.5} />
-                </div>
-                <div className="flex justify-between items-start">
-                  <h3 className="text-lg font-semibold text-stone-900 mb-3 group-hover:text-teal-800 transition-colors">
-                    {area.title}
-                  </h3>
-                  <ArrowRight size={16} className="text-teal-900 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-500" />
-                </div>
-                <p className="text-stone-500 text-sm leading-relaxed">
-                  {area.desc}
-                </p>
-              </button>
-            </Reveal>
+            <button
+              key={idx}
+              onClick={() => navigateTo(area.link)}
+              className="w-[85vw] flex-shrink-0 snap-center md:w-full text-left group p-8 bg-stone-50 hover:bg-white border border-transparent hover:border-stone-200 hover:shadow-xl hover:shadow-stone-100/80 transition-all duration-500 rounded-lg h-full"
+            >
+              <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-6 transition-all duration-500 ${area.color}`}>
+                <area.icon size={20} strokeWidth={1.5} />
+              </div>
+              <div className="flex justify-between items-start">
+                <h3 className="text-lg font-semibold text-stone-900 mb-3 group-hover:text-teal-800 transition-colors">
+                  {area.title}
+                </h3>
+                <ArrowRight size={16} className="text-teal-900 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-500" />
+              </div>
+              <p className="text-stone-500 text-sm leading-relaxed">
+                {area.desc}
+              </p>
+            </button>
           ))}
         </div>
       </Section>

@@ -1,7 +1,6 @@
 import { ReactNode } from 'react';
 import { Navigation } from './Navigation';
 import { Footer } from './Footer';
-import { MoroccanPatternBackground } from '../shared';
 import { View } from '../../hooks/useNavigation';
 
 interface MainLayoutProps {
@@ -24,8 +23,7 @@ export function MainLayout({
   isNavigating
 }: MainLayoutProps) {
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900 font-sans selection:bg-teal-100 selection:text-teal-900 relative">
-      {showBackground && <MoroccanPatternBackground />}
+    <div className="min-h-screen bg-white text-stone-900 font-sans selection:bg-teal-100 selection:text-teal-900 relative">
 
       <Navigation
         view={view}
