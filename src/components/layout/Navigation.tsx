@@ -3,7 +3,7 @@ import { ArrowLeft, Menu, X } from 'lucide-react';
 import { NavLink, Button } from '../shared';
 import { focus } from '../../theme/tokens';
 
-type View = 'home' | 'about' | 'ramadan';
+type View = 'home' | 'about' | 'ramadan' | 'islamic-education-trust' | 'baitul-khair' | 'ebdurahman-foundation';
 
 interface NavigationProps {
   view: View;
@@ -79,7 +79,7 @@ export function Navigation({
           <div className="grid grid-cols-2 md:grid-cols-12 h-full">
 
             <div className="md:col-span-3 flex justify-start items-center h-full gap-3">
-              {(view === 'about' || view === 'ramadan') && (
+              {view !== 'home' && (
                 <button
                   onClick={() => handleViewChange('home')}
                   disabled={isNavigating}

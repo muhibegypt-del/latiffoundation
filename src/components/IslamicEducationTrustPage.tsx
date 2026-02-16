@@ -1,0 +1,75 @@
+import { Section, Reveal } from './shared';
+
+export const IslamicEducationTrustPage = () => (
+  <>
+    <section className="relative min-h-[60vh] flex items-center pt-32 md:pt-24 bg-gradient-to-br from-stone-50 via-stone-100 to-teal-50/30">
+      <Section className="relative z-10 flex flex-col justify-center h-full">
+        <Reveal stagger={150}>
+          <div className="flex items-center gap-4 mb-6">
+            <span className="h-px w-8 bg-teal-900" aria-hidden="true"></span>
+            <span className="text-teal-900 font-bold tracking-widest uppercase text-xs">Coalition Partner</span>
+          </div>
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif text-stone-900 mb-8 max-w-4xl leading-tight">
+            Islamic Education Trust
+          </h1>
+          <p className="text-xl md:text-2xl lg:text-3xl font-light text-stone-700 mb-6 max-w-3xl leading-relaxed">
+            Building bridges through education and community development for decades across Northern Nigeria.
+          </p>
+          <div className="max-w-3xl">
+            <p className="text-lg md:text-xl text-stone-600 leading-relaxed">
+              With a legacy spanning generations, the Islamic Education Trust has been instrumental in transforming communities through sustainable education initiatives, infrastructure development, and unwavering commitment to social welfare.
+            </p>
+          </div>
+        </Reveal>
+      </Section>
+    </section>
+
+    <Section className="bg-white">
+      <Reveal>
+        <div className="mb-16">
+          <h2 className="text-3xl md:text-4xl font-light text-stone-900 mb-8 tracking-tight">Our Work Together</h2>
+          <div className="max-w-4xl">
+            <p className="text-stone-700 leading-loose text-lg mb-6">
+              Through our partnership with the Islamic Education Trust, we are able to channel resources into established educational programs, community infrastructure, and long term development projects that create lasting impact across Northern Nigeria.
+            </p>
+            <p className="text-stone-700 leading-loose text-lg">
+              Their deep roots in the community, combined with decades of trust and expertise, make them an invaluable partner in our mission to transform relief into dignity.
+            </p>
+          </div>
+        </div>
+      </Reveal>
+
+      <Reveal delay={200}>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] flex items-center justify-center border border-stone-200 hover:border-teal-900/20 transition-all duration-300">
+            <div className="absolute inset-0 bg-gradient-to-br from-teal-900/5 to-stone-900/5"></div>
+            <span className="relative z-10 text-stone-400 font-medium text-sm tracking-widest uppercase">Image Placeholder</span>
+          </div>
+
+          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] flex items-center justify-center border border-stone-200 hover:border-teal-900/20 transition-all duration-300">
+            <div className="absolute inset-0 bg-gradient-to-br from-amber-900/5 to-stone-900/5"></div>
+            <span className="relative z-10 text-stone-400 font-medium text-sm tracking-widest uppercase">Image Placeholder</span>
+          </div>
+
+          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] flex items-center justify-center border border-stone-200 hover:border-teal-900/20 transition-all duration-300 md:col-span-2 lg:col-span-1">
+            <div className="absolute inset-0 bg-gradient-to-br from-teal-900/5 to-amber-900/5"></div>
+            <span className="relative z-10 text-stone-400 font-medium text-sm tracking-widest uppercase">Image Placeholder</span>
+          </div>
+        </div>
+      </Reveal>
+    </Section>
+
+    <Section className="bg-stone-50">
+      <Reveal>
+        <div className="max-w-3xl mx-auto text-center">
+          <blockquote className="text-2xl md:text-3xl font-serif text-teal-900 leading-snug mb-8 italic">
+            "Education is the foundation of lasting change, and community is where that change takes root."
+          </blockquote>
+          <p className="text-stone-600 text-lg leading-relaxed">
+            Together, we are building a future where every child has access to quality education, every community has the infrastructure it needs to thrive, and every person has the opportunity to live with dignity.
+          </p>
+        </div>
+      </Reveal>
+    </Section>
+  </>
+);

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 
-type View = 'home' | 'about' | 'ramadan';
+type View = 'home' | 'about' | 'ramadan' | 'islamic-education-trust' | 'baitul-khair' | 'ebdurahman-foundation';
 
 interface NavigationState {
   view: View;
@@ -20,6 +20,12 @@ export function useNavigation(): NavigationState {
       setView('ramadan');
     } else if (hash === 'about') {
       setView('about');
+    } else if (hash === 'islamic-education-trust') {
+      setView('islamic-education-trust');
+    } else if (hash === 'baitul-khair') {
+      setView('baitul-khair');
+    } else if (hash === 'ebdurahman-foundation') {
+      setView('ebdurahman-foundation');
     }
   }, []);
 
