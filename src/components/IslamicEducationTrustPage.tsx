@@ -44,19 +44,28 @@ export const IslamicEducationTrustPage = () => (
 
       <Reveal delay={200}>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] flex items-center justify-center border border-stone-200 hover:border-teal-900/20 transition-all duration-300">
-            <div className="absolute inset-0 bg-gradient-to-br from-teal-900/5 to-stone-900/5"></div>
-            <span className="relative z-10 text-stone-400 font-medium text-sm tracking-widest uppercase">Image Placeholder</span>
+          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] border border-stone-200 hover:border-teal-900/20 transition-all duration-300 hover:shadow-xl">
+            <img
+              src="/02_Children_Receiving_Fruits.jpg"
+              alt="Children receiving fruits at Islamic Education Trust program"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
           </div>
 
-          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] flex items-center justify-center border border-stone-200 hover:border-teal-900/20 transition-all duration-300">
-            <div className="absolute inset-0 bg-gradient-to-br from-amber-900/5 to-stone-900/5"></div>
-            <span className="relative z-10 text-stone-400 font-medium text-sm tracking-widest uppercase">Image Placeholder</span>
+          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] border border-stone-200 hover:border-teal-900/20 transition-all duration-300 hover:shadow-xl">
+            <img
+              src="/09_Child_Eating_Fruit.png"
+              alt="Child enjoying nutritious fruit"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
           </div>
 
-          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] flex items-center justify-center border border-stone-200 hover:border-teal-900/20 transition-all duration-300 md:col-span-2 lg:col-span-1">
-            <div className="absolute inset-0 bg-gradient-to-br from-teal-900/5 to-amber-900/5"></div>
-            <span className="relative z-10 text-stone-400 font-medium text-sm tracking-widest uppercase">Image Placeholder</span>
+          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] border border-stone-200 hover:border-teal-900/20 transition-all duration-300 hover:shadow-xl md:col-span-2 lg:col-span-1">
+            <img
+              src="/05_Orphanage_Home_Volunteers.jpg"
+              alt="Volunteers engaging with children at orphanage home"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
           </div>
         </div>
       </Reveal>
