@@ -7,14 +7,14 @@ interface HomePageProps {
 
 const PARTNERS = [
   {
-    name: "Baitul Khair",
-    description: "Founded by two sisters who began serving from their kitchen. Now operating 10 feeding points across Kano, Kaduna, and Zaria.",
-    logo: "/WhatsApp_Image_2026-02-15_at_6.02.21_PM_(1).jpeg",
-  },
-  {
     name: "Islamic Education Trust",
     description: "Founded in 1969 by Shaykh Ahmed Lemu and Aisha Lemu. Over five decades of promoting Islamic knowledge, training teachers, and supporting vulnerable communities across Nigeria.",
     logo: "/WhatsApp_Image_2026-02-15_at_6.09.35_PM_(1).jpeg",
+  },
+  {
+    name: "Baitul Khair",
+    description: "Founded by two sisters who began serving from their kitchen. Now operating 10 feeding points across Kano, Kaduna, and Zaria.",
+    logo: "/WhatsApp_Image_2026-02-15_at_6.02.21_PM_(1).jpeg",
   },
   {
     name: "Ebdurahman Foundation",
