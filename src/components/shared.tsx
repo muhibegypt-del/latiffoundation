@@ -110,25 +110,25 @@ export const ZelligeSeparator = ({ className = "" }) => (
 );
 
 export const StainedGlassOverlay = () => (
-  <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-    <div className="absolute top-[-10%] right-[-5%] w-[50vw] h-[50vw] bg-teal-900/10 blur-[120px] rounded-full mix-blend-multiply"></div>
-    <div className="absolute top-[20%] right-[10%] w-[30vw] h-[30vw] bg-amber-600/10 blur-[100px] rounded-full mix-blend-multiply"></div>
-    <div className="absolute top-[-5%] left-[20%] w-[40vw] h-[40vw] bg-stone-200/50 blur-[80px] rounded-full"></div>
+  <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div className="absolute top-[-10%] right-[-5%] w-[50vw] h-[50vw] bg-teal-900/5 blur-[120px] rounded-full"></div>
+    <div className="absolute top-[20%] right-[10%] w-[30vw] h-[30vw] bg-amber-600/5 blur-[100px] rounded-full"></div>
+    <div className="absolute top-[-5%] left-[20%] w-[40vw] h-[40vw] bg-stone-200/30 blur-[80px] rounded-full"></div>
   </div>
 );
 
 export const MoroccanPatternBackground = () => (
   <div
-    className="fixed inset-0 z-0 pointer-events-none mix-blend-multiply"
+    className="absolute inset-0 z-0 pointer-events-none"
     aria-hidden="true"
     style={{
-      opacity: 0.35,
+      opacity: 0.15,
       backgroundImage: `url('https://i.ibb.co/QhY4H8L/moody-moroccan-pattern-background-vector.jpg')`,
       backgroundSize: '1200px',
       backgroundPosition: 'right top',
       backgroundRepeat: 'repeat',
-      maskImage: 'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 15%, rgba(0,0,0,0) 40%)',
-      WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 15%, rgba(0,0,0,0) 40%)'
+      maskImage: 'linear-gradient(to left, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 20%, rgba(0,0,0,0) 50%)',
+      WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 20%, rgba(0,0,0,0) 50%)'
     }}
   />
 );
@@ -147,7 +147,7 @@ interface ButtonProps {
 }
 
 export const Button = ({ children, variant = "primary", className = "", href, target, onClick, ...props }: ButtonProps) => {
-  const baseStyles = "inline-flex items-center justify-center px-8 py-4 text-xs uppercase tracking-[0.15em] font-medium transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-900 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
+  const baseStyles = "inline-flex items-center justify-center px-8 py-4 min-h-[44px] text-xs uppercase tracking-[0.15em] font-medium transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-900 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
 
   const variants = {
     primary: "bg-teal-950 text-stone-50 hover:bg-teal-900 hover:shadow-xl hover:-translate-y-0.5 ring-teal-900 active:translate-y-0 active:shadow-none",
@@ -158,7 +158,7 @@ export const Button = ({ children, variant = "primary", className = "", href, ta
 
   if (href) {
     return (
-      <a href={href} target={target} className={`${baseStyles} ${variants[variant]} ${className}`} {...props}>
+      <a href={href} target={target} rel={target === '_blank' ? 'noopener noreferrer' : undefined} className={`${baseStyles} ${variants[variant]} ${className}`} {...props}>
         {children}
       </a>
     );
@@ -203,18 +203,18 @@ export const NavLink = ({ href, children, mobile = false, onClick, active = fals
     }}
     aria-current={active ? 'page' : undefined}
     className={`
-      relative group text-sm font-medium tracking-widest uppercase transition-colors duration-300
+      relative group text-[13px] font-medium tracking-wide uppercase transition-all duration-300
       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-900 focus-visible:ring-offset-2 rounded-sm
       ${mobile
         ? "text-3xl font-serif italic normal-case py-6 text-stone-800 border-b border-stone-100 block"
-        : active ? "text-teal-900" : "text-stone-500 hover:text-teal-900"
+        : active ? "text-teal-900" : "text-stone-500 hover:text-teal-900 hover:scale-[1.02]"
       }
       ${className}
     `}
   >
     {children}
     {!mobile && (
-      <span className={`absolute -bottom-2 left-0 h-px bg-teal-900/50 transition-all duration-300 ${active ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
+      <span className={`absolute -bottom-2 left-0 h-px bg-teal-900 transition-all duration-300 ease-out ${active ? 'w-full opacity-100' : 'w-0 opacity-0 group-hover:w-full group-hover:opacity-100'}`}></span>
     )}
   </a>
 );
