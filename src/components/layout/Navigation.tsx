@@ -3,7 +3,7 @@ import { ArrowLeft, Menu, X } from 'lucide-react';
 import { NavLink, Button } from '../shared';
 import { focus } from '../../theme/tokens';
 
-type View = 'home' | 'about' | 'ramadan' | 'islamic-education-trust' | 'baitul-khair' | 'ebdurahman-foundation' | 'water-well' | 'educational-sponsorships' | 'skills-training' | 'orphan-empowerment' | 'sustainable-development';
+type View = 'home' | 'islamic-education-trust' | 'baitul-khair' | 'ebdurahman-foundation' | 'water-well' | 'educational-sponsorships' | 'skills-training' | 'orphan-empowerment' | 'sustainable-development';
 
 interface NavigationProps {
   view: View;
@@ -59,7 +59,7 @@ export function Navigation({
             main.scrollIntoView({ behavior: 'smooth' });
           }
         }}
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-teal-950 focus:text-white focus:rounded-md"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-foundation-primary focus:text-white focus:rounded-md"
       >
         Skip to main content
       </a>
@@ -98,7 +98,7 @@ export function Navigation({
                   <button
                     onClick={() => handleViewChange('home')}
                     disabled={isNavigating}
-                    className={`text-stone-500 hover:text-teal-900 text-sm font-medium tracking-wide uppercase flex items-center gap-2 transition-colors whitespace-nowrap ${focus.ring} ${isNavigating ? 'cursor-not-allowed' : ''}`}
+                    className={`text-stone-500 hover:text-foundation-primary text-sm font-medium tracking-wide uppercase flex items-center gap-2 transition-colors whitespace-nowrap ${focus.ring} ${isNavigating ? 'cursor-not-allowed' : ''}`}
                   >
                     <ArrowLeft size={16} className="-mt-0.5" />
                     <span>Back to Home</span>
@@ -126,14 +126,6 @@ export function Navigation({
                     >
                       Our Focus
                     </NavLink>
-                    <NavLink
-                      href="#"
-                      onClick={() => handleViewChange('ramadan')}
-                      active={view === 'ramadan'}
-                      className="whitespace-nowrap"
-                    >
-                      Ramadan Appeal
-                    </NavLink>
                   </>
                 )}
               </div>
@@ -145,9 +137,9 @@ export function Navigation({
                 <Button
                   variant="primary"
                   className="text-xs font-semibold uppercase tracking-wide px-5 py-2.5 whitespace-nowrap shadow-md hover:shadow-lg"
-                  onClick={() => handleViewChange('ramadan')}
+                  onClick={() => handleNavClick('fundraisers')}
                 >
-                  Donate Now
+                  Current Fundraisers
                 </Button>
               </div>
 
@@ -190,15 +182,14 @@ export function Navigation({
                 <MobileNavLink onClick={() => handleNavClick('inspiration')} disabled={isNavigating}>Our Story</MobileNavLink>
                 <MobileNavLink onClick={() => handleNavClick('coalition')} disabled={isNavigating}>Coalition</MobileNavLink>
                 <MobileNavLink onClick={() => handleNavClick('focus')} disabled={isNavigating}>Our Focus</MobileNavLink>
-                <MobileNavLink onClick={() => handleViewChange('ramadan')} disabled={isNavigating}>Ramadan Appeal</MobileNavLink>
               </>
             ) : (
               <MobileNavLink onClick={() => handleViewChange('home')} disabled={isNavigating}>Back to Home</MobileNavLink>
             )}
           </nav>
           <div className="mt-auto pb-12">
-            <Button variant="primary" className="!w-full !py-4" onClick={() => handleViewChange('ramadan')}>
-              Donate Now
+            <Button variant="primary" className="!w-full !py-4" onClick={() => handleNavClick('fundraisers')}>
+              Current Fundraisers
             </Button>
           </div>
         </div>
@@ -212,7 +203,7 @@ function MobileNavLink({ onClick, children, disabled }: { onClick: () => void; c
     <button
       onClick={onClick}
       disabled={disabled}
-      className={`text-left text-3xl font-serif text-stone-800 py-4 border-b border-stone-100 hover:text-teal-900 transition-colors ${focus.ring} ${disabled ? 'cursor-not-allowed opacity-50' : ''}`}
+      className={`text-left text-3xl font-serif text-stone-800 py-4 border-b border-stone-100 hover:text-foundation-primary transition-colors ${focus.ring} ${disabled ? 'cursor-not-allowed opacity-50' : ''}`}
     >
       {children}
     </button>

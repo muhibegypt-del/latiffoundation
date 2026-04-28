@@ -1,7 +1,7 @@
 import { Logo } from '../atoms/Logo';
 import { focus } from '../../theme/tokens';
 
-type View = 'home' | 'about' | 'ramadan';
+type View = 'home';
 
 interface FooterProps {
   onNavigate: (view: View) => void;
@@ -28,17 +28,14 @@ export function Footer({ onNavigate, isNavigating }: FooterProps) {
 
           <FooterColumn title="Explore">
             <FooterLink onClick={() => onNavigate('home')} disabled={isNavigating}>Home</FooterLink>
-            <FooterLink onClick={() => onNavigate('about')} disabled={isNavigating}>About</FooterLink>
-            <FooterLink onClick={() => onNavigate('ramadan')} disabled={isNavigating}>
-              Ramadan Appeal
-            </FooterLink>
+
           </FooterColumn>
 
           <FooterColumn title="Contact">
             <li>
               <a
                 href="mailto:info@latiffoundation.org"
-                className={`text-stone-600 hover:text-teal-900 transition-colors text-sm ${focus.ring}`}
+                className={`text-stone-600 hover:text-foundation-primary transition-colors text-sm ${focus.ring}`}
               >
                 info@latiffoundation.org
               </a>
@@ -49,7 +46,7 @@ export function Footer({ onNavigate, isNavigating }: FooterProps) {
 
         <div className="flex flex-col md:flex-row justify-between items-end pt-8 border-t border-stone-200 text-stone-500 text-xs tracking-wide">
           <div className="space-y-1">
-            <p className="uppercase">&copy; {new Date().getFullYear()} The Latif Foundation.</p>
+            <p className="font-serif text-foundation-primary text-xl mb-4">&copy; {new Date().getFullYear()} The Latif Foundation.</p>
             <p>Registered in Nigeria</p>
             <p>CAC Registration Number: 9295995</p>
             <p>Tax Identification Number (TIN): 2620339892575</p>
@@ -89,7 +86,7 @@ function FooterLink({ onClick, children, disabled }: FooterLinkProps) {
       <button
         onClick={onClick}
         disabled={disabled}
-        className={`text-stone-600 hover:text-teal-900 transition-colors text-sm text-left min-h-[44px] flex items-center ${focus.ring} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+        className={`text-stone-600 hover:text-foundation-primary transition-colors text-sm text-left min-h-[44px] flex items-center ${focus.ring} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
       >
         {children}
       </button>

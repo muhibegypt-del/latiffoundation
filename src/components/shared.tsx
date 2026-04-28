@@ -1,96 +1,38 @@
-import React, { useState, useEffect, useRef, ReactNode, Children, isValidElement, cloneElement } from 'react';
-
-export const useScrollReveal = (threshold = 0.1) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(mediaQuery.matches);
-    const handleChange = () => setPrefersReducedMotion(mediaQuery.matches);
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      setIsVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold, rootMargin: '0px 0px -50px 0px' }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => {
-      if (ref.current) observer.unobserve(ref.current);
-    };
-  }, [threshold, prefersReducedMotion]);
-
-  return { ref, isVisible, prefersReducedMotion };
-};
+import React, { ReactNode } from 'react';
+import { motion } from 'framer-motion';
 
 interface RevealProps {
   children: ReactNode;
   className?: string;
   delay?: number;
-  direction?: string;
+  direction?: 'up' | 'down' | 'left' | 'right' | 'none';
   stagger?: number;
+  width?: 'fit-content' | '100%';
 }
 
-export const Reveal = ({ children, className = "", delay = 0, direction = "up", stagger = 0 }: RevealProps) => {
-  const { ref, isVisible, prefersReducedMotion } = useScrollReveal();
-
-  const getTransformClass = (visible: boolean) => {
-    if (prefersReducedMotion) return "";
-    if (direction === "up") return visible ? "translate-y-0" : "translate-y-8";
-    return "";
-  };
-
-  if (stagger > 0) {
-    const childArray = Children.toArray(children);
-    return (
-      <div ref={ref} className={className}>
-        {childArray.map((child, index) => (
-          <div
-            key={index}
-            style={{
-              transitionDelay: prefersReducedMotion ? '0ms' : `${delay + index * stagger}ms`,
-              transitionDuration: '800ms',
-              transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-              willChange: isVisible ? 'auto' : 'transform, opacity'
-            }}
-            className={`transition-all ${
-              isVisible ? "opacity-100" : "opacity-0"
-            } ${getTransformClass(isVisible)}`}
-          >
-            {child}
-          </div>
-        ))}
-      </div>
-    );
-  }
-
+export const Reveal = ({ children, className = "", delay = 0, direction = "up", stagger = 0, width = "100%" }: RevealProps) => {
   return (
-    <div
-      ref={ref}
-      style={{
-        transitionDelay: prefersReducedMotion ? '0ms' : `${delay}ms`,
-        transitionDuration: '800ms',
-        transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-        willChange: isVisible ? 'auto' : 'transform, opacity'
-      }}
-      className={`transition-all ${
-        isVisible ? "opacity-100" : "opacity-0"
-      } ${getTransformClass(isVisible)} ${className}`}
-    >
-      {children}
+    <div className={className} style={{ width }}>
+      <motion.div
+        variants={{
+          hidden: { 
+            opacity: 0, 
+            y: direction === 'up' ? 50 : direction === 'down' ? -50 : 0,
+            x: direction === 'left' ? 50 : direction === 'right' ? -50 : 0,
+          },
+          visible: { 
+            opacity: 1, 
+            y: 0, 
+            x: 0,
+          },
+        }}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-50px" }}
+        transition={{ duration: 0.8, delay: delay / 1000, ease: [0.16, 1, 0.3, 1] }}
+      >
+        {children}
+      </motion.div>
     </div>
   );
 };
@@ -101,9 +43,9 @@ export const ZelligeSeparator = ({ className = "" }) => (
   <div className={`flex items-center gap-4 opacity-30 py-10 ${className}`} aria-hidden="true">
     <div className="h-px bg-stone-400 w-12"></div>
     <div className="flex gap-3">
-       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-teal-900"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="currentColor" /></svg>
-       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-amber-700"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="currentColor" /></svg>
-       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-teal-900"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="currentColor" /></svg>
+       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-foundation-primary"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="currentColor" /></svg>
+       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-foundation-secondary"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="currentColor" /></svg>
+       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-foundation-primary"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="currentColor" /></svg>
     </div>
     <div className="h-px bg-stone-400 w-12"></div>
   </div>
@@ -111,8 +53,8 @@ export const ZelligeSeparator = ({ className = "" }) => (
 
 export const StainedGlassOverlay = () => (
   <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
-    <div className="absolute top-[-10%] right-[-5%] w-[50vw] h-[50vw] bg-teal-900/5 blur-[120px] rounded-full"></div>
-    <div className="absolute top-[20%] right-[10%] w-[30vw] h-[30vw] bg-amber-600/5 blur-[100px] rounded-full"></div>
+    <div className="absolute top-[-10%] right-[-5%] w-[50vw] h-[50vw] bg-foundation-primary/5 blur-[120px] rounded-full"></div>
+    <div className="absolute top-[20%] right-[10%] w-[30vw] h-[30vw] bg-foundation-secondary/5 blur-[100px] rounded-full"></div>
     <div className="absolute top-[-5%] left-[20%] w-[40vw] h-[40vw] bg-stone-200/30 blur-[80px] rounded-full"></div>
   </div>
 );
@@ -147,13 +89,13 @@ interface ButtonProps {
 }
 
 export const Button = ({ children, variant = "primary", className = "", href, target, onClick, ...props }: ButtonProps) => {
-  const baseStyles = "inline-flex items-center justify-center px-8 py-4 min-h-[44px] text-xs uppercase tracking-[0.15em] font-medium transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-900 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
+  const baseStyles = "inline-flex items-center justify-center px-8 py-4 min-h-[44px] text-xs uppercase tracking-[0.15em] font-medium transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foundation-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
 
   const variants = {
-    primary: "bg-teal-950 text-stone-50 hover:bg-teal-900 hover:shadow-xl hover:-translate-y-0.5 ring-teal-900 active:translate-y-0 active:shadow-none",
-    secondary: "bg-stone-100 text-teal-950 hover:bg-stone-200 ring-stone-200 hover:-translate-y-0.5",
-    outline: "border border-stone-300 text-stone-600 hover:border-teal-900 hover:text-teal-900 hover:bg-stone-50",
-    ghost: "text-stone-500 hover:text-teal-900 hover:bg-stone-50/50",
+    primary: "bg-foundation-primary text-stone-50 hover:bg-foundation-dark hover:shadow-xl hover:-translate-y-0.5 ring-foundation-primary active:translate-y-0 active:shadow-none",
+    secondary: "bg-stone-100 text-foundation-dark hover:bg-stone-200 ring-stone-200 hover:-translate-y-0.5",
+    outline: "border border-stone-300 text-stone-600 hover:border-foundation-primary hover:text-foundation-primary hover:bg-stone-50",
+    ghost: "text-stone-500 hover:text-foundation-primary hover:bg-stone-50/50",
   };
 
   if (href) {
@@ -178,7 +120,7 @@ interface SectionProps {
 }
 
 export const Section = ({ children, className = "", id = "" }: SectionProps) => (
-  <section id={id} className={`w-full px-6 md:px-10 lg:px-16 py-16 md:py-20 lg:py-24 ${className}`}>
+  <section id={id} className={`w-full px-6 md:px-10 lg:px-16 ${className.includes('py-') ? '' : 'py-section'} ${className}`}>
     <div className="max-w-7xl mx-auto">
       {children}
     </div>
@@ -204,17 +146,17 @@ export const NavLink = ({ href, children, mobile = false, onClick, active = fals
     aria-current={active ? 'page' : undefined}
     className={`
       relative group text-[13px] font-medium tracking-wide uppercase transition-all duration-300
-      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-900 focus-visible:ring-offset-2 rounded-sm
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foundation-primary focus-visible:ring-offset-2 rounded-sm
       ${mobile
         ? "text-3xl font-serif italic normal-case py-6 text-stone-800 border-b border-stone-100 block"
-        : active ? "text-teal-900" : "text-stone-500 hover:text-teal-900 hover:scale-[1.02]"
+        : active ? "text-foundation-primary" : "text-stone-500 hover:text-foundation-primary hover:scale-[1.02]"
       }
       ${className}
     `}
   >
     {children}
     {!mobile && (
-      <span className={`absolute -bottom-2 left-0 h-px bg-teal-900 transition-all duration-300 ease-out ${active ? 'w-full opacity-100' : 'w-0 opacity-0 group-hover:w-full group-hover:opacity-100'}`}></span>
+      <span className={`absolute -bottom-2 left-0 h-px bg-foundation-primary transition-all duration-300 ease-out ${active ? 'w-full opacity-100' : 'w-0 opacity-0 group-hover:w-full group-hover:opacity-100'}`}></span>
     )}
   </a>
 );

@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 import { Navigation } from './Navigation';
 import { Footer } from './Footer';
 
-type View = 'home' | 'about' | 'ramadan';
+type View = 'home';
 
 interface MainLayoutProps {
   children: ReactNode;

@@ -1,5 +1,5 @@
-import { ArrowRight, Droplets, BookOpen, Wrench, Users, Sprout, UtensilsCrossed, ArrowUpRight } from 'lucide-react';
-import { Reveal, Section, Button, StainedGlassOverlay, MoroccanPatternBackground } from './shared';
+import { Droplets, BookOpen, Wrench, Users, Sprout, ArrowUpRight } from 'lucide-react';
+import { Reveal, Section, Button, StainedGlassOverlay } from './shared';
 
 interface HomePageProps {
   navigateTo: (view: string) => void;
@@ -25,83 +25,78 @@ const PARTNERS = [
 
 const FOCUS_AREAS = [
   {
-    title: "Ramadan Feeding Programmes",
-    summary: "Providing hot meals and essential food packs to vulnerable families throughout the holy month.",
-    icon: UtensilsCrossed,
-    active: true,
-    view: 'ramadan',
-  },
-  {
     title: "Water Well Initiatives",
     summary: "Building sustainable water wells to provide clean drinking water to rural communities.",
     icon: Droplets,
-    active: true,
-    view: 'water-well',
   },
   {
     title: "Educational Sponsorships",
     summary: "Funding scholarships and learning resources for students who lack access to quality education.",
     icon: BookOpen,
-    active: true,
-    view: 'educational-sponsorships',
   },
   {
     title: "Skills and Vocational Training",
     summary: "Equipping young people with practical skills to build dignified, self sufficient livelihoods.",
     icon: Wrench,
-    active: true,
-    view: 'skills-training',
   },
   {
     title: "Orphan Empowerment Projects",
     summary: "Holistic support for orphaned children, covering welfare, mentorship, and long term care.",
     icon: Users,
-    active: true,
-    view: 'orphan-empowerment',
   },
   {
     title: "Long Term Sustainable Development",
     summary: "Strategic investments in community infrastructure that create lasting, generational change.",
     icon: Sprout,
-    active: true,
-    view: 'sustainable-development',
   },
 ];
 
 export const HomePage = ({ navigateTo }: HomePageProps) => (
-  <>
+  <div className="bg-foundation-light text-foundation-dark font-sans selection:bg-foundation-primary selection:text-white">
     {/* ============================== */}
-    {/* SECTION 1: HERO (Above the Fold) */}
-    {/* Pattern is scoped to this section only */}
+    {/* SECTION 1: HERO (Editorial) */}
     {/* ============================== */}
-    <section className="relative min-h-screen flex items-center pt-32 md:pt-20 overflow-hidden">
-      <MoroccanPatternBackground />
+    <section className="relative min-h-screen flex items-center pt-section overflow-hidden bg-foundation-dark">
+      {/* Background Image / Placeholder */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-gradient-to-t from-foundation-dark/90 via-foundation-dark/40 to-foundation-dark/10 z-10" />
+        <img 
+          src="/abdul-lateef.jpg" 
+          alt="Hero Background" 
+          className="w-full h-full object-cover object-top opacity-80"
+        />
+      </div>
+      
       <StainedGlassOverlay />
-      <Section className="relative z-10 flex flex-col justify-center h-full">
-        <Reveal stagger={150}>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-light tracking-tighter leading-[1.05] text-stone-900 mb-8 max-w-5xl">
-            The Latif <span className="font-serif text-teal-900">Foundation</span>
+      
+      <Section className="relative z-20 flex flex-col justify-center h-full">
+        <Reveal stagger={200} direction="up">
+          <p className="text-foundation-secondary font-medium tracking-[0.2em] uppercase text-sm mb-6">In His Honour</p>
+          <h1 className="text-5xl md:text-7xl lg:text-[7rem] font-serif text-white mb-8 max-w-5xl leading-[1.1]">
+            The Latif <span className="italic font-light text-foundation-secondary">Foundation</span>
           </h1>
-          <p className="text-2xl md:text-3xl lg:text-4xl font-light text-stone-700 mb-6 max-w-3xl tracking-tight leading-snug">
-            Transforming short term relief into long term dignity.
-          </p>
-          <div className="max-w-3xl">
-            <div className="flex items-start gap-4">
-              <div className="w-px h-12 bg-teal-900/40 mt-1 shrink-0 hidden md:block" aria-hidden="true"></div>
-              <p className="text-lg md:text-xl text-stone-600 leading-relaxed">
-                Established in honour of our beloved brother, Abdul Lateef.
-              </p>
-            </div>
+          <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-start mt-12">
+            <p className="text-xl md:text-3xl font-light text-stone-300 max-w-2xl leading-relaxed">
+              Transforming short term relief into long term dignity through strategic, coalition-based charity.
+            </p>
+            <div className="hidden md:block w-px h-24 bg-foundation-secondary/30" />
+            <p className="text-base text-stone-400 max-w-sm leading-relaxed mt-2">
+              Established in honour of our beloved brother, Abdul Lateef Ayodele, continuing his quiet legacy of kindness.
+            </p>
           </div>
+          
           <div className="flex flex-col sm:flex-row gap-6 mt-16">
-            <Button variant="primary" onClick={() => navigateTo('ramadan')}>
-              Donate Now
+            <Button variant="primary" onClick={() => {
+              const el = document.getElementById('fundraisers');
+              if(el) el.scrollIntoView({ behavior: 'smooth' });
+            }}>
+              Current Fundraisers
             </Button>
-            <Button variant="ghost" className="group !px-0 !justify-start hover:!bg-transparent" onClick={() => {
+            <Button variant="ghost" className="text-stone-300 hover:text-white hover:bg-white/10" onClick={() => {
               const el = document.getElementById('coalition');
               if(el) el.scrollIntoView({ behavior: 'smooth' });
             }}>
-              Learn About Our Coalition <ArrowRight size={16} className="ml-3 transition-transform duration-500 group-hover:translate-x-2 text-teal-900" aria-hidden="true" />
+              Learn About Our Coalition
             </Button>
           </div>
         </Reveal>
@@ -109,114 +104,118 @@ export const HomePage = ({ navigateTo }: HomePageProps) => (
     </section>
 
     {/* ============================== */}
-    {/* SECTION 2: THE INSPIRATION (Origin Story) */}
+    {/* SECTION 2: CURRENT FUNDRAISERS */}
     {/* ============================== */}
-    <Section id="inspiration" className="bg-white">
-      <Reveal className="mb-12">
-        <div className="flex items-center gap-4 mb-8">
-          <span className="h-px w-8 bg-teal-900" aria-hidden="true"></span>
-          <h2 className="text-teal-900 font-bold tracking-widest uppercase text-xs">The Inspiration</h2>
+    <Section id="fundraisers" className="bg-foundation-sand py-section">
+      <Reveal direction="up">
+        <div className="flex items-center gap-4 mb-16">
+          <span className="h-px w-12 bg-foundation-primary"></span>
+          <h2 className="text-foundation-primary font-bold tracking-widest uppercase text-sm">Active Campaigns</h2>
         </div>
-      </Reveal>
-
-      <div className="grid md:grid-cols-2 gap-12 lg:gap-20 mb-16 lg:mb-24">
-        <Reveal delay={100}>
-          <div className="space-y-6 text-stone-700 leading-loose text-lg max-w-prose">
-            <p>
-              His name reflects one of the Beautiful Names of Allah, Al Latif, The Subtle, The Gentle, The Most Kind, whose care and mercy reach His creation in ways unseen yet deeply felt.
-            </p>
-            <p>
-              Abdul Lateef embodied that quality. He supported people quietly. He gave without seeking recognition. He uplifted others in subtle, dignified ways. Much of his charity was known only to those directly impacted by it.
-            </p>
-          </div>
-        </Reveal>
-
-        <Reveal delay={200}>
-          <div className="space-y-6 text-stone-700 leading-loose text-lg max-w-prose">
-            <p>
-              He deeply understood the importance of sadaqah jariyah, ongoing charity carried out on behalf of those who have passed.
-            </p>
-            <p>
-              From the moment we heard the news of his passing, that became our priority.
-            </p>
-          </div>
-        </Reveal>
-      </div>
-
-      {/* Blockquote */}
-      <Reveal delay={300}>
-        <blockquote className="border-l-4 border-teal-900/40 pl-8 md:pl-12 py-6 my-8">
-          <p className="text-2xl md:text-3xl lg:text-4xl font-serif text-teal-900 leading-snug max-w-4xl">
-            "When his own time came, we should not focus on tears, but instead do as much good for him as possible."
+        
+        <div className="border border-stone-200 bg-white p-16 md:p-24 rounded-sm shadow-sm flex flex-col items-center justify-center text-center">
+          <p className="text-2xl font-serif text-foundation-muted mb-4">No Active Fundraisers</p>
+          <p className="text-foundation-muted max-w-md mx-auto">
+            We are currently preparing our next round of initiatives. Please check back soon or learn more about our ongoing work below.
           </p>
-        </blockquote>
+        </div>
       </Reveal>
     </Section>
 
     {/* ============================== */}
-    {/* SECTION 3: THE COALITION MODEL & PARTNERS */}
+    {/* SECTION 3: THE INSPIRATION (Asymmetrical) */}
     {/* ============================== */}
-    <Section id="coalition" className="bg-stone-50">
-      <Reveal className="mb-16" stagger={100}>
-        <div className="border-b border-stone-200 pb-8">
-          <h2 className="text-4xl md:text-5xl font-light text-stone-900 mb-4 tracking-tight">Our Coalition Model</h2>
+    <Section id="inspiration" className="bg-white py-section-lg">
+      <div className="grid lg:grid-cols-12 gap-16 items-center">
+        <div className="lg:col-span-5 relative">
+          <Reveal direction="right">
+            <div className="aspect-[3/4] overflow-hidden rounded-sm relative">
+              <div className="absolute inset-0 bg-foundation-primary/10 mix-blend-overlay z-10"></div>
+              <img 
+                src="/abdul-lateef.jpg" 
+                alt="Abdul Lateef Ayodele" 
+                className="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-1000"
+              />
+            </div>
+            <div className="absolute -bottom-8 -right-8 w-64 h-64 bg-foundation-sand -z-10 rounded-sm"></div>
+          </Reveal>
         </div>
-      </Reveal>
+        
+        <div className="lg:col-span-7 lg:pl-12">
+          <Reveal direction="up" stagger={150}>
+            <div className="flex items-center gap-4 mb-8">
+              <span className="h-px w-8 bg-foundation-secondary"></span>
+              <h2 className="text-foundation-secondary font-bold tracking-widest uppercase text-xs">The Inspiration</h2>
+            </div>
+            
+            <h3 className="text-4xl md:text-5xl font-serif mb-10 leading-tight">
+              Abdul Lateef Ayodele
+            </h3>
+            
+            <div className="space-y-6 text-foundation-muted leading-loose text-lg max-w-prose">
+              <p>
+                His name reflects one of the Beautiful Names of Allah, Al Latif, The Subtle, The Gentle, The Most Kind, whose care and mercy reach His creation in ways unseen yet deeply felt.
+              </p>
+              <p>
+                Abdul Lateef embodied that quality. He supported people quietly. He gave without seeking recognition. He uplifted others in subtle, dignified ways. Much of his charity was known only to those directly impacted by it.
+              </p>
+              <p>
+                He deeply understood the importance of sadaqah jariyah, ongoing charity carried out on behalf of those who have passed. From the moment we heard the news of his passing, that became our priority.
+              </p>
+            </div>
 
-      <Reveal delay={100}>
-        <div className="max-w-4xl mb-16 lg:mb-20">
-          <p className="text-stone-700 leading-loose text-lg mb-6">
+            <blockquote className="border-l-2 border-foundation-primary pl-8 mt-12 py-2">
+              <p className="text-2xl font-serif text-foundation-dark italic leading-snug">
+                "When his own time came, we should not focus on tears, but instead do as much good for him as possible."
+              </p>
+            </blockquote>
+          </Reveal>
+        </div>
+      </div>
+    </Section>
+
+    {/* ============================== */}
+    {/* SECTION 4: THE COALITION MODEL */}
+    {/* ============================== */}
+    <Section id="coalition" className="bg-foundation-sand py-section-lg">
+      <Reveal className="mb-20" direction="up">
+        <h2 className="text-5xl md:text-6xl font-serif text-foundation-dark mb-8">Our Coalition Model</h2>
+        <div className="grid md:grid-cols-2 gap-12 max-w-5xl">
+          <p className="text-foundation-muted leading-relaxed text-lg">
             The Latif Foundation operates as a coalition. We partner with trusted grassroots organisations that have already been serving their communities for years, sometimes decades.
           </p>
-          <p className="text-stone-700 leading-loose text-lg mb-6">
-            Rather than duplicating their efforts, we strengthen them. We expand their reach. We provide funding, structure, visibility, and long term strategic support.
-          </p>
-          <p className="text-stone-700 leading-loose text-lg">
-            By empowering organisations already embedded within their communities, we maximise impact while maintaining integrity and accountability.
+          <p className="text-foundation-muted leading-relaxed text-lg">
+            Rather than duplicating their efforts, we strengthen them. We expand their reach. We provide funding, structure, visibility, and long term strategic support to maximise impact.
           </p>
         </div>
       </Reveal>
 
-      {/* Partner Showcase */}
-      <Reveal delay={200}>
-        <div className="mb-8">
-          <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-stone-500 block mb-8">Our Partners</h3>
-        </div>
-      </Reveal>
+      <div className="mb-12">
+        <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-foundation-secondary">Our Partners</h3>
+      </div>
 
-      <div className="grid md:grid-cols-3 gap-8 lg:gap-10" role="list" aria-label="Coalition partners">
+      <div className="grid md:grid-cols-3 gap-8" role="list">
         {PARTNERS.map((partner, idx) => (
-          <Reveal key={idx} delay={250 + idx * 100}>
+          <Reveal key={idx} delay={idx * 150} direction="up">
             <article
               onClick={() => navigateTo(partner.name.toLowerCase().replace(/\s+/g, '-'))}
-              className="group cursor-pointer block h-full bg-white p-10 lg:p-12 transition-all duration-500 ease-out border border-stone-200 hover:border-teal-900/30 hover:shadow-2xl hover:shadow-teal-900/10 hover:-translate-y-2 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-900 focus-visible:ring-offset-2 rounded-sm"
-              role="listitem"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  navigateTo(partner.name.toLowerCase().replace(/\s+/g, '-'));
-                }
-              }}
+              className="group cursor-pointer flex flex-col h-full bg-white p-12 transition-all duration-500 hover:shadow-xl hover:-translate-y-1 rounded-sm border border-transparent hover:border-foundation-sand"
             >
-              <div className="relative mb-10">
-                <div className="w-32 h-32 mx-auto flex items-center justify-center transition-all duration-500 group-hover:scale-110" aria-hidden="true">
-                  <img src={partner.logo} alt={`${partner.name} logo`} className="w-full h-full object-contain drop-shadow-sm" />
+              <div className="relative mb-12 flex-shrink-0">
+                <div className="w-24 h-24 flex items-center justify-start mix-blend-multiply">
+                  <img src={partner.logo} alt={`${partner.name} logo`} className="max-w-full max-h-full object-contain filter grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" />
                 </div>
-                <div className="absolute top-0 right-0 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 -translate-y-2 group-hover:translate-x-0 group-hover:translate-y-0" aria-hidden="true">
-                  <ArrowUpRight size={22} className="text-teal-900" strokeWidth={1.5} />
+                <div className="absolute top-0 right-0 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 -translate-y-2 group-hover:translate-x-0 group-hover:translate-y-0">
+                  <ArrowUpRight size={24} className="text-foundation-primary" strokeWidth={1} />
                 </div>
               </div>
-              <div className="text-center">
-                <h4 className="text-xl lg:text-2xl font-serif text-stone-900 mb-5 group-hover:text-teal-900 transition-colors leading-tight">
+              <div className="flex-grow">
+                <h4 className="text-2xl font-serif text-foundation-dark mb-4 group-hover:text-foundation-primary transition-colors">
                   {partner.name}
                 </h4>
-                <p className="text-stone-600 leading-relaxed text-base mb-8">
+                <p className="text-foundation-muted leading-relaxed text-sm">
                   {partner.description}
                 </p>
-                <div className="inline-flex items-center text-teal-900 font-medium text-xs tracking-wide uppercase opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0" aria-hidden="true">
-                  Learn More <ArrowRight size={14} className="ml-2" />
-                </div>
               </div>
             </article>
           </Reveal>
@@ -225,97 +224,55 @@ export const HomePage = ({ navigateTo }: HomePageProps) => (
     </Section>
 
     {/* ============================== */}
-    {/* SECTION 4: AREAS OF FOCUS (Interactive Grid) */}
+    {/* SECTION 5: AREAS OF FOCUS */}
     {/* ============================== */}
-    <Section id="focus" className="bg-white">
-      <Reveal className="mb-16" stagger={100}>
-        <div className="border-b border-stone-200 pb-8">
-          <h2 className="text-4xl md:text-5xl font-light text-stone-900 mb-4 tracking-tight">Our Focus</h2>
-        </div>
+    <Section id="focus" className="bg-white py-section-lg">
+      <Reveal className="mb-20" direction="up">
+        <h2 className="text-5xl md:text-6xl font-serif text-foundation-dark mb-4">Focus Areas</h2>
+        <p className="text-foundation-muted text-lg max-w-2xl">Targeted initiatives to build dignified, self-sufficient communities.</p>
       </Reveal>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" role="list" aria-label="Areas of focus">
+      {/* Asymmetrical Grid */}
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {FOCUS_AREAS.map((area, idx) => {
-          const isClickable = area.active && area.view;
           const CardIcon = area.icon;
 
           return (
-            <Reveal key={idx} delay={idx * 100}>
-              <div
-                role={isClickable ? "button" : "listitem"}
-                tabIndex={isClickable ? 0 : undefined}
-                onClick={isClickable ? () => navigateTo(area.view!) : undefined}
-                onKeyDown={isClickable ? (e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    navigateTo(area.view!);
-                  }
-                } : undefined}
-                aria-label={isClickable ? `${area.title}. Click to learn more.` : undefined}
-                className={`group block h-full bg-stone-50 p-8 lg:p-10 transition-all duration-500 ease-out relative overflow-hidden border border-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-900 focus-visible:ring-offset-2 ${
-                  isClickable
-                    ? 'hover:shadow-2xl hover:shadow-teal-900/10 hover:-translate-y-1 active:translate-y-0 cursor-pointer hover:border-teal-900/20 hover:bg-white'
-                    : ''
-                }`}
-              >
-                {/* Arrow indicator for clickable cards */}
-                {isClickable && (
-                  <div className="absolute top-8 right-8 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-all duration-300" aria-hidden="true">
-                    <ArrowUpRight size={20} className="text-teal-900" />
+            <div key={idx} className="h-full">
+              <Reveal delay={idx * 100} direction="up" className="h-full">
+                <div className={`h-full bg-foundation-light p-12 flex flex-col justify-start rounded-sm border border-stone-100 group transition-shadow hover:shadow-lg hover:border-foundation-primary/20`}>
+                  <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-8 text-foundation-primary shadow-sm border border-stone-100">
+                    <CardIcon size={20} strokeWidth={1.5} />
                   </div>
-                )}
-
-                {/* Coming Soon badge for inactive cards */}
-                {!area.active && (
-                  <div className="absolute top-8 right-8">
-                    <span className="text-[10px] font-bold tracking-widest uppercase text-stone-400 bg-stone-200/80 px-3 py-1.5 rounded-sm">Coming Soon</span>
-                  </div>
-                )}
-
-                <div className={`w-14 h-14 rounded-full flex items-center justify-center mb-8 transition-all duration-500 ${
-                  isClickable
-                    ? 'bg-white text-teal-900 group-hover:bg-teal-950 group-hover:text-stone-50 group-hover:scale-110'
-                    : 'bg-stone-100 text-stone-400'
-                }`} aria-hidden="true">
-                  <CardIcon size={22} strokeWidth={1.5} />
+                  <h3 className="text-2xl font-serif mb-4 text-foundation-dark group-hover:text-foundation-primary transition-colors">
+                    {area.title}
+                  </h3>
+                  <p className="text-foundation-muted leading-relaxed">
+                    {area.summary}
+                  </p>
                 </div>
-
-                <h3 className={`text-xl lg:text-2xl font-serif mb-4 leading-tight transition-colors ${
-                  isClickable ? 'text-stone-900 group-hover:text-teal-900' : 'text-stone-700'
-                }`}>
-                  {area.title}
-                </h3>
-                <p className={`leading-relaxed text-base mb-6 ${isClickable ? 'text-stone-600' : 'text-stone-500'}`}>
-                  {area.summary}
-                </p>
-
-                {/* Learn More indicator */}
-                {isClickable && (
-                  <div className="flex items-center text-teal-900 font-medium text-xs tracking-wide uppercase opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0 group-focus-visible:translate-y-0" aria-hidden="true">
-                    Learn More <ArrowRight size={14} className="ml-2" />
-                  </div>
-                )}
-              </div>
-            </Reveal>
+              </Reveal>
+            </div>
           );
         })}
       </div>
     </Section>
 
     {/* ============================== */}
-    {/* SECTION 5: THE LEGACY & CLOSING */}
+    {/* SECTION 6: THE LEGACY */}
     {/* ============================== */}
-    <section id="legacy" className="w-full px-6 md:px-10 lg:px-16 py-32 lg:py-40 bg-stone-50">
-      <Reveal>
-        <div className="max-w-3xl mx-auto text-center">
-          <p className="text-2xl md:text-3xl lg:text-4xl font-light text-stone-900 leading-snug mb-12 tracking-tight">
+    <section className="w-full px-6 md:px-10 py-section-lg bg-foundation-dark text-center relative overflow-hidden">
+      <div className="absolute inset-0 bg-foundation-primary/10" />
+      <Reveal direction="up">
+        <div className="max-w-4xl mx-auto relative z-10">
+          <p className="text-3xl md:text-4xl lg:text-5xl font-serif text-white leading-tight mb-12">
             Through this foundation, Abdul Lateef's legacy continues. Quiet kindness, strategic impact, and sustainable charity.
           </p>
-          <p className="text-lg md:text-xl font-serif text-stone-600 italic leading-relaxed max-w-2xl mx-auto">
+          <p className="text-xl font-light text-stone-400 italic">
             May Allah accept it from him and from all of us, and make it a source of continuous reward for him in his grave and in the Hereafter.
           </p>
         </div>
       </Reveal>
     </section>
-  </>
+  </div>
 );

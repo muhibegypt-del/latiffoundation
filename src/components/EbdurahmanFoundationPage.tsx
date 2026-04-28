@@ -2,17 +2,17 @@ import { Section, Reveal } from './shared';
 
 export const EbdurahmanFoundationPage = () => (
   <>
-    <section className="relative min-h-[60vh] flex items-center pt-32 md:pt-24 bg-gradient-to-br from-teal-50/30 via-stone-50 to-stone-100">
+    <section className="relative min-h-[60vh] flex items-center pt-32 md:pt-24 bg-gradient-to-br from-foundation-light via-foundation-sand to-foundation-primary/5">
       <Section className="relative z-10 flex flex-col justify-center h-full">
         <Reveal stagger={150}>
           <div className="flex items-center gap-4 mb-6">
-            <span className="h-px w-8 bg-teal-900" aria-hidden="true"></span>
-            <span className="text-teal-900 font-bold tracking-widest uppercase text-xs">Coalition Partner</span>
+            <span className="h-px w-8 bg-foundation-primary" aria-hidden="true"></span>
+            <span className="text-foundation-primary font-bold tracking-widest uppercase text-xs">Coalition Partner</span>
           </div>
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif text-stone-900 mb-8 max-w-4xl leading-tight">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif text-foundation-dark mb-8 max-w-4xl leading-tight">
             Ebadur Rahman Foundation Skills and Learning Center
           </h1>
-          <p className="text-xl md:text-2xl lg:text-3xl font-light text-stone-700 mb-6 max-w-3xl leading-relaxed">
+          <p className="text-xl md:text-2xl lg:text-3xl font-light text-foundation-muted mb-6 max-w-3xl leading-relaxed">
             Equipping orphans and vulnerable youth with skills for independence and dignity.
           </p>
           <div className="max-w-3xl">
@@ -27,7 +27,7 @@ export const EbdurahmanFoundationPage = () => (
     <Section className="bg-white">
       <Reveal>
         <div className="mb-16">
-          <h2 className="text-3xl md:text-4xl font-light text-stone-900 mb-8 tracking-tight">Empowerment Through Skills and Enterprise</h2>
+          <h2 className="text-3xl md:text-4xl font-serif text-foundation-dark mb-8 tracking-tight">Empowerment Through Skills and Enterprise</h2>
           <div className="max-w-4xl">
             <p className="text-stone-700 leading-loose text-lg mb-6">
               The centre offers comprehensive vocational and educational programs designed to equip young people with practical skills that enable them to become independent and self sustaining. Programs include English language courses, ICT and computer skills training, and hands on instruction in trades such as tailoring and shoemaking.
@@ -44,7 +44,7 @@ export const EbdurahmanFoundationPage = () => (
 
       <Reveal delay={200}>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] border border-stone-200 hover:border-teal-900/20 transition-all duration-300 hover:shadow-xl">
+          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] border border-stone-200 hover:border-foundation-primary/20 transition-all duration-300 hover:shadow-xl rounded-sm">
             <img
               src="/WhatsApp_Image_2026-02-16_at_10.44.21_PM.jpeg"
               alt="Students at Ebadur Rahman Foundation graduation ceremony"
@@ -52,7 +52,7 @@ export const EbdurahmanFoundationPage = () => (
             />
           </div>
 
-          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] border border-stone-200 hover:border-teal-900/20 transition-all duration-300 hover:shadow-xl">
+          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] border border-stone-200 hover:border-foundation-primary/20 transition-all duration-300 hover:shadow-xl rounded-sm">
             <img
               src="/WhatsApp_Image_2026-02-16_at_10.44.21_PM_(1).jpeg"
               alt="Vocational training equipment and supplies at graduation"
@@ -60,7 +60,7 @@ export const EbdurahmanFoundationPage = () => (
             />
           </div>
 
-          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] border border-stone-200 hover:border-teal-900/20 transition-all duration-300 hover:shadow-xl md:col-span-2 lg:col-span-1">
+          <div className="group relative overflow-hidden bg-stone-100 aspect-[4/3] border border-stone-200 hover:border-foundation-primary/20 transition-all duration-300 hover:shadow-xl md:col-span-2 lg:col-span-1 rounded-sm">
             <img
               src="/WhatsApp_Image_2026-02-16_at_10.44.18_PM.jpeg"
               alt="Graduates receiving vocational training equipment"
@@ -71,10 +71,10 @@ export const EbdurahmanFoundationPage = () => (
       </Reveal>
     </Section>
 
-    <Section className="bg-stone-50">
+    <Section className="bg-foundation-sand">
       <Reveal>
         <div className="max-w-3xl mx-auto text-center">
-          <blockquote className="text-2xl md:text-3xl font-serif text-teal-900 leading-snug mb-8 italic">
+          <blockquote className="text-2xl md:text-3xl font-serif text-foundation-primary leading-snug mb-8 italic">
             "True empowerment means breaking cycles of dependency and building capacity for independence."
           </blockquote>
           <p className="text-stone-600 text-lg leading-relaxed">
