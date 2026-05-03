@@ -51,8 +51,8 @@ const FOCUS_AREAS = [
   },
 ];
 
-// Brand tree-of-life mark — echoes the foundation logo without bundling an image asset.
-const BrandMark = ({ className = "", size = 56 }: { className?: string; size?: number }) => (
+// Refined brand mark — slim, classical tree-of-life echoing the foundation logo.
+const BrandMark = ({ className = "", size = 40 }: { className?: string; size?: number }) => (
   <svg
     width={size}
     height={size}
@@ -62,90 +62,72 @@ const BrandMark = ({ className = "", size = 56 }: { className?: string; size?: n
     className={className}
     aria-hidden="true"
   >
-    <circle cx="32" cy="32" r="31" stroke="currentColor" strokeWidth="1" opacity="0.35" />
-    {/* canopy */}
-    <path
-      d="M32 14c-5 4-8 8-8 13a8 8 0 0 0 5 7c-3 1-5 4-5 7a7 7 0 0 0 8 7 7 7 0 0 0 8-7c0-3-2-6-5-7a8 8 0 0 0 5-7c0-5-3-9-8-13Z"
-      fill="currentColor"
-      opacity="0.92"
-    />
-    {/* trunk */}
-    <path d="M32 40v12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    {/* roots */}
-    <path
-      d="M22 52c4 0 7-1 10-3 3 2 6 3 10 3"
-      stroke="currentColor"
-      strokeWidth="1.25"
-      strokeLinecap="round"
-      fill="none"
-      opacity="0.6"
-    />
+    <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" fill="none">
+      <path d="M32 54V30" strokeWidth="1.25" />
+      <path d="M32 30c-6-2-10-7-10-13" strokeWidth="1" />
+      <path d="M32 30c6-2 10-7 10-13" strokeWidth="1" />
+      <path d="M32 36c-5-1-9-4-10-9" strokeWidth="1" opacity="0.7" />
+      <path d="M32 36c5-1 9-4 10-9" strokeWidth="1" opacity="0.7" />
+      <path d="M22 17a4 4 0 1 1 0-1" strokeWidth="1" />
+      <path d="M42 17a4 4 0 1 0 0-1" strokeWidth="1" />
+      <path d="M32 12a4 4 0 1 1 0-1" strokeWidth="1" />
+      <path d="M24 54h16" strokeWidth="1.25" />
+    </g>
   </svg>
 );
 
 export const HomePage = ({ navigateTo }: HomePageProps) => (
   <div className="bg-foundation-light text-foundation-dark font-sans selection:bg-foundation-primary selection:text-white">
     {/* ============================== */}
-    {/* SECTION 1: HERO — Centered editorial, foundation style */}
+    {/* SECTION 1: HERO — A dedication page */}
     {/* ============================== */}
-    <section className="relative min-h-[88vh] flex items-center bg-foundation-light overflow-hidden">
-      {/* Subtle warm gradient — no heavy imagery, fast LCP */}
-      <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(28,59,43,0.06),transparent_60%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(163,177,138,0.10),transparent_55%)]" />
-      </div>
-
-      <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-10 py-32 md:py-40 text-center">
-        <div className="flex justify-center mb-10">
-          <BrandMark className="text-foundation-primary" size={64} />
-        </div>
-
-        <div className="flex items-center justify-center gap-4 mb-8">
-          <span className="h-px w-10 bg-foundation-secondary" aria-hidden="true" />
-          <p className="text-foundation-primary font-semibold tracking-[0.3em] uppercase text-[11px]">
-            Established in His Honour
+    <section className="relative min-h-screen flex items-center justify-center bg-foundation-light overflow-hidden">
+      <div className="relative z-10 w-full max-w-2xl mx-auto px-6 md:px-10 py-32 md:py-40 text-center">
+        {/* Publisher imprint — foundation name as the smaller frame around the dedication */}
+        <div className="flex flex-col items-center gap-3 mb-20 md:mb-24">
+          <BrandMark className="text-foundation-primary" size={36} />
+          <p className="text-[10px] md:text-[11px] font-semibold tracking-[0.4em] uppercase text-foundation-primary">
+            The Latif Foundation
           </p>
-          <span className="h-px w-10 bg-foundation-secondary" aria-hidden="true" />
         </div>
 
-        <h1 className="font-serif text-foundation-dark leading-[1.02] text-5xl md:text-7xl lg:text-[5.5rem] tracking-tight">
-          The Latif
-          <span className="block italic font-light text-foundation-primary mt-1">
-            Foundation
-          </span>
-        </h1>
-
-        <p className="mt-10 text-foundation-muted text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto">
-          A coalition for sadaqah jariyah — turning short-term relief into long-term dignity,
-          carried on in the quiet legacy of our beloved brother,{' '}
-          <span className="text-foundation-dark italic">Abdul Lateef Ayodele</span>.
+        {/* Italic small dedication kicker */}
+        <p className="font-serif italic text-foundation-muted text-base md:text-lg mb-8">
+          In loving memory of
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12">
-          <Button
-            variant="primary"
+        {/* THE NAME — the centerpiece */}
+        <h1 className="font-serif text-foundation-dark leading-[1.05] text-[2.75rem] md:text-6xl lg:text-7xl tracking-tight">
+          Abdul Lateef
+          <span className="block italic font-normal mt-1">Ayodele</span>
+        </h1>
+
+        {/* Hairline ornament */}
+        <div className="flex items-center justify-center gap-3 mt-12 mb-12" aria-hidden="true">
+          <span className="h-px w-16 bg-foundation-primary/40" />
+          <span className="w-1 h-1 rotate-45 bg-foundation-primary/60" />
+          <span className="h-px w-16 bg-foundation-primary/40" />
+        </div>
+
+        {/* Mission line — quiet, single sentence */}
+        <p className="font-serif text-foundation-dark text-xl md:text-2xl leading-relaxed font-light max-w-xl mx-auto">
+          A coalition for <em className="text-foundation-primary not-italic font-normal">sadaqah jariyah</em> —
+          continuing his quiet legacy of kindness through enduring works of charity.
+        </p>
+
+        {/* Single restrained CTA — text link, not a button. Memorials don't shout. */}
+        <div className="mt-16">
+          <button
             onClick={() => {
               const el = document.getElementById('inspiration');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
+            className="group inline-flex items-center gap-3 text-foundation-primary text-xs font-semibold tracking-[0.25em] uppercase border-b border-foundation-primary/30 hover:border-foundation-primary pb-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foundation-primary focus-visible:ring-offset-4 focus-visible:ring-offset-foundation-light"
           >
-            His Story
-          </Button>
-          <Button
-            variant="outline"
-            onClick={() => {
-              const el = document.getElementById('coalition');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
-          >
-            Our Coalition
-          </Button>
+            <span>Read his story</span>
+            <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+          </button>
         </div>
-      </div>
-
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-foundation-muted/70 text-[10px] tracking-[0.3em] uppercase" aria-hidden="true">
-        <span>Scroll</span>
-        <span className="h-10 w-px bg-foundation-muted/30" />
       </div>
     </section>
 
