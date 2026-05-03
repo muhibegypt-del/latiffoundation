@@ -134,13 +134,13 @@ export function Navigation({
             {/* 3. ACTIONS COLUMN (Right Aligned) */}
             <div className="flex justify-end items-center md:col-span-3 h-full">
               <div className="hidden md:block">
-                <Button
-                  variant="primary"
-                  className="text-xs font-semibold uppercase tracking-wide px-5 py-2.5 whitespace-nowrap shadow-md hover:shadow-lg"
-                  onClick={() => handleNavClick('fundraisers')}
+                <button
+                  onClick={() => handleNavClick('inspiration')}
+                  className={`group inline-flex items-center gap-2 text-foundation-primary text-[11px] font-semibold tracking-[0.25em] uppercase border-b border-foundation-primary/30 hover:border-foundation-primary pb-1 transition-colors ${focus.ring}`}
                 >
-                  Current Fundraisers
-                </Button>
+                  <span>His Story</span>
+                  <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+                </button>
               </div>
 
               {/* Mobile Menu Toggle */}
@@ -188,8 +188,8 @@ export function Navigation({
             )}
           </nav>
           <div className="mt-auto pb-12">
-            <Button variant="primary" className="!w-full !py-4" onClick={() => handleNavClick('fundraisers')}>
-              Current Fundraisers
+            <Button variant="outline" className="!w-full !py-4" onClick={() => handleNavClick('inspiration')}>
+              His Story
             </Button>
           </div>
         </div>

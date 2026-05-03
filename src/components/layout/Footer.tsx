@@ -51,7 +51,9 @@ export function Footer({ onNavigate, isNavigating }: FooterProps) {
             <p>CAC Registration Number: 9295995</p>
             <p>Tax Identification Number (TIN): 2620339892575</p>
           </div>
-          <p className="mt-4 md:mt-0 uppercase tracking-wide">Restrained Elegance.</p>
+          <p className="mt-4 md:mt-0 italic font-serif text-foundation-muted normal-case tracking-normal">
+            Sadaqah Jariyah &middot; Ongoing charity
+          </p>
         </div>
       </div>
     </footer>
